@@ -662,14 +662,49 @@ table.rcal-t td[data-mark]{cursor:help}
 .rcal-warns{margin-top:7px;font-size:11.5px;color:#a15c00;line-height:1.7}
 /* v1.0181：操作後の継続月予算（コピペ用・，なし） */
 #dyMonthAfter[readonly]{background:#f5f7fa;color:var(--tx);font-weight:700;font-variant-numeric:tabular-nums;cursor:text}
+/* v1.0182：店舗の切り替えと KAIRY 観測 */
+.shopsel{display:inline-flex;align-items:stretch;border:1.5px solid #1e4f9c;border-radius:8px;overflow:hidden;background:#fff;flex:0 0 auto}
+.shopsel .lb{background:#1e4f9c;color:#fff;font-size:11px;font-weight:700;padding:0 10px;display:flex;align-items:center;letter-spacing:.05em}
+.shopsel select{border:none;font-size:15px;font-weight:800;color:#1e4f9c;padding:5px 26px 5px 10px;background:#fff;cursor:pointer}
+body.shop-kairy header.top{background:#f4effe;border-bottom:3px solid #7c3aed}
+body.shop-kairy .shopsel{border-color:#7c3aed}
+body.shop-kairy .shopsel .lb{background:#7c3aed}
+body.shop-kairy .shopsel select{color:#5b21b6}
+body.shop-kairy nav.tabs button.on{color:#6d28d9;border-bottom-color:#7c3aed}
+.kstat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.kstat .kst{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fafbfc}
+.kstat .l{font-size:11px;color:var(--tx2)} .kstat .v{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums} .kstat .s{font-size:10.5px;color:var(--tx3)}
+.kwrap{overflow-x:auto}
+table.ktbl{border-collapse:collapse;font-size:11.5px;width:100%;font-variant-numeric:tabular-nums}
+table.ktbl th,table.ktbl td{border:1px solid #dfe3e8;padding:3px 6px;white-space:nowrap}
+table.ktbl th{background:#f6f7f9;font-weight:600;font-size:11px}
+table.ktbl td.n{text-align:right}
+table.ktbl tr.fut td{color:#b5bac1}
+table.ktbl tr.chg td{background:#fffaf0}
+table.ktbl tr.tot td{font-weight:700;background:#f4effe}
+table.ktbl select.kstop{font-size:11px;padding:1px 2px}
+table.ktbl input.kmemo{font-size:11px;width:160px;padding:1px 4px}
+/* v1.0183：KAIRY のグラフ */
+.kleg{display:flex;gap:16px;flex-wrap:wrap;font-size:11.5px;color:var(--tx2);margin:2px 0 6px}
+.kleg span{display:inline-flex;align-items:center;gap:6px}
+.kleg i.sw{width:12px;height:12px;border-radius:3px;display:inline-block}
+.kleg i.dash{width:18px;height:0;border-top:2px dashed;display:inline-block}
+.kcross{stroke:#9aa1ab;stroke-width:1;pointer-events:none}
+.ktip{position:fixed;display:none;z-index:50;background:#fff;border:1px solid #d0d4da;border-radius:6px;padding:6px 9px;font-size:11.5px;line-height:1.55;
+  box-shadow:0 4px 14px rgba(0,0,0,.12);pointer-events:none;font-variant-numeric:tabular-nums;color:var(--tx)}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="brand">
     <img class="logo" id="btnHome" title="押すと最新の状態に読み込み直して、ダッシュボードに戻ります" src="data:image/png;base64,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" alt="RPP NAVI" width="209" height="72">
-    <span class="ver" id="appVer" title="ビルド 2026-11-24 13:40">v1.0181</span>
+    <span class="ver" id="appVer" title="ビルド 2026-11-30 12:43">v1.0183</span>
   </div>
+  <!-- v1.0182：店舗の切り替え。選ぶとその店舗で読み込み直す（店舗ごとに保存場所・設定・共有が別） -->
+  <label class="shopsel" title="店舗を切り替えます。店舗ごとにデータ・設定・共有は別々です（切り替えるとページを読み込み直します）">
+    <span class="lb">ショップ</span>
+    <select id="shopSel"><option value="yukaiya">ゆかい屋</option><option value="kairy">KAIRY</option></select>
+  </label>
   <h1 class="sr">楽天RPP 20円広告 暴走抑制・動的予算ナビ（Phase 1）</h1>
   <span class="spacer"></span>
 
@@ -690,6 +725,7 @@ table.rcal-t td[data-mark]{cursor:help}
 <div id="app">
 
 <nav class="tabs" id="tabs">
+  <button data-tab="kairy" title="KAIRY：月予算と日別の予算消化を記録・観測する（時間帯の入力はありません）" style="display:none">KAIRY 観測</button>
   <button data-tab="dash" class="on" title="朝：今日の日タイプ・危険度・推奨上限">ダッシュボード</button>
   <button data-tab="day" title="日中：9:30／15:00／18:30の入力と判定">当日チェック</button>
   <button data-tab="hist" title="操作後：実際にRMSでやったことを記録する">提案・実行履歴</button>
@@ -698,6 +734,14 @@ table.rcal-t td[data-mark]{cursor:help}
   <button data-tab="ev" class="gstart" title="前提：セール日程の登録">イベント設定</button>
   <button data-tab="cfg" title="前提：閾値45項目">設定</button>
 </nav>
+
+<!-- ==================== KAIRY 観測（v1.0182） ==================== -->
+<section class="page" id="p-kairy">
+  <div class="note"><b>KAIRY は観測専用です。</b>月初に予定月予算を一括で入れ、月の途中は原則触りません。
+    毎日（または数日おき）にレポートを「＋ レポート追加」で入れるだけで、累計・消化率・残予算・日割り額を計算します。
+    時間帯の入力・予算追加の判定・提案はありません。楽天側の配信の変化を見るための記録で、ゆかい屋の判定には使いません。</div>
+  <div id="kairyBody" style="margin-top:12px"></div>
+</section>
 
 <!-- ==================== ダッシュボード ==================== -->
 <section class="page on" id="p-dash">
@@ -914,6 +958,8 @@ table.rcal-t td[data-mark]{cursor:help}
   <div id="evRemind"></div>
   <div class="card">
     <h3>イベントカレンダー <span class="hint">下の表の開始・終了はそのまま編集できます。日数と日タイプは自動で計算し直します</span></h3>
+    <!-- v1.0182：KAIRY だけ。ゆかい屋のセール日程を手でコピーする（自動ではつなげない） -->
+    <div class="row" id="kEvCopyRow" style="margin:6px 0"><button class="btn ghost sm" id="kEvCopy" title="同じブラウザに保存されているゆかい屋のセール日程を読み、まだ無いものだけKAIRYに足します。ゆかい屋側は変わりません">ゆかい屋のセール日程をコピー</button></div>
     <div class="note">セール<b>最終日</b>（終了日時の日付）は午前中に終わることが多いため、推奨上限を他条件より<b>優先</b>して適用します。翌月分まで先に登録できます。</div>
     <div class="row" style="margin:12px 0">
       <label class="f">種別<select id="evType">
@@ -1047,6 +1093,11 @@ table.rcal-t td[data-mark]{cursor:help}
 
 <!-- ==================== 共有 ==================== -->
 <section class="page" id="p-sync">
+  <!-- v1.0182：KAIRY は共有しない（Public リポジトリへの配置は承認待ち） -->
+  <div class="card" id="syKairy" style="display:none;border-left:4px solid var(--warn)"><h3>KAIRY は共有（GitHub）を使いません</h3>
+    <div class="small" style="line-height:1.75">KAIRY のデータは<b>このブラウザにだけ</b>保存しています。共有用の GitHub リポジトリは公開（Public）のため、
+    KAIRY の実データを置くかどうかは確認中です。それまでは下の「JSONで書き出す」で定期的に控えを取ってください。<br>
+    ゆかい屋の共有設定（接続先・トークン）には触れていません。</div></div>
   <div class="note">
     このツールのデータを <b>GitHub上の1つのファイル</b>に置いて、複数人で同じ内容を見たり編集したりできます。<br>
     <b>閲覧はトークンなしでできます。</b>保存する人だけ、自分のGitHubトークンをこの画面で登録してください。<br>
@@ -1148,6 +1199,7 @@ table.rcal-t td[data-mark]{cursor:help}
   </div>
   <div class="grid g2" style="margin-top:14px">
     <div class="card"><h3>レポート追加 <span class="hint">別店舗のレポートの取り違えを防ぎます</span></h3><div id="cfg-ing"></div></div>
+    <div class="card"><h3>店舗 <span class="hint">店舗ごとに別の値を持ちます。予算判定には使いません</span></h3><div id="cfg-shop"></div></div>
     <div class="card"><h3>目標（20円広告ROAS）</h3><div id="cfg-goal"></div></div>
     <div class="card"><h3>朝の警戒基準</h3><div id="cfg-morn"></div></div>
     <div class="card"><h3>日タイプ別の推奨上限</h3><div id="cfg-cap"></div></div>
@@ -1463,8 +1515,39 @@ function excelDate(v){
   return d.getUTCFullYear()+'-'+p(d.getUTCMonth()+1)+'-'+p(d.getUTCDate());
 }
 
+/* ---------------- 店舗（v1.0182：KAIRYモード） ----------------
+   ゆかい屋＝予算制御型（今までどおり）、KAIRY＝月初一括投入・観測型。
+   ・店舗ごとに保存場所（IndexedDB の名前）・設定・共有を丸ごと分ける。ゆかい屋は今までと同じ名前を使うので、
+     既存データの移行は無い。KAIRY のデータがゆかい屋の判定・学習・ベースラインに入る経路は無い。
+   ・店舗はページを開いた時点で決まり、開いている間は変わらない。切り替えはページの読み込み直し。
+     決め方：URL の ?shop= → 最後に選んだ店舗（localStorage rpp_shop）→ ゆかい屋。
+     URL にも ?shop= を付けておくので、別タブで店舗を切り替えても、このタブを読み込み直したときに店舗が変わらない。
+   ・KAIRY は共有（GitHub）を使わない。Public リポジトリに実データを置くかは承認待ち（2026-11-30）。 */
+const SHOPS={
+  yukaiya:{key:'yukaiya', name:'ゆかい屋', shopId:'yukaiya', db:'rpp_tool_v1',       sync:true,  mode:'control'},
+  kairy:  {key:'kairy',   name:'KAIRY',   shopId:'kairy',   db:'rpp_tool_v1_kairy', sync:false, mode:'observe'}
+};
+const SHOP=(function(){
+  let s='';
+  try{ s=(new URLSearchParams(location.search).get('shop')||'').toLowerCase(); }catch(e){}
+  if(!SHOPS[s]){ try{ s=(localStorage.getItem('rpp_shop')||'').toLowerCase(); }catch(e){} }
+  if(!SHOPS[s]) s='yukaiya';
+  try{ const u=new URL(location.href); if(u.searchParams.get('shop')!==s){ u.searchParams.set('shop',s); history.replaceState(null,'',u.href); } }catch(e){}
+  return s;
+})();
+const SHOPINFO=SHOPS[SHOP];
+const IS_KAIRY=SHOP==='kairy';
+/** 店舗を切り替える。保存は操作のたびに済んでいるので、ここでは読み込み直すだけ */
+function shopSwitch(to){
+  if(!SHOPS[to] || to===SHOP) return false;
+  try{ localStorage.setItem('rpp_shop',to); }catch(e){}
+  try{ const u=new URL(location.href); u.searchParams.set('shop',to); location.href=u.href; }
+  catch(e){ location.search='?shop='+to; }
+  return true;
+}
+
 /* ---------------- storage ---------------- */
-const DBNAME='rpp_tool_v1';
+const DBNAME=SHOPINFO.db;   // ゆかい屋は 'rpp_tool_v1'（v1.0181 までと同じ）
 const Store={
   mem:null,
   async open(){ return new Promise((res,rej)=>{ try{
@@ -1490,7 +1573,7 @@ const Store={
 /* ---------------- 設定（すべて画面から変更可能） ---------------- */
 const CFG_DEF={
   /* レポート追加（旧データ取込） */
-  shopId:     {v:'yukaiya', g:'ing', n:'店舗ID（この店舗以外は取り込まない）', text:1,
+  shopId:     {v:SHOPINFO.shopId, g:'ing', n:'店舗ID（この店舗以外は取り込まない）', text:1,
     d:'RMSのレポートに含まれる店舗IDと照合します。見る場所は<b>ファイル名</b>（<code>rpp_keyword_reports_<b>店舗ID</b>_20260901.zip</code>）と'
      +'<b>商品ページURL</b>（<code>item.rakuten.co.jp/<b>店舗ID</b>/…</code>）の2か所で、どちらかが違えば<b>エラーにして取り込みません</b>。'
      +'ハイフンやアンダースコアの有無は無視して比較します（<code>kairy</code> と <code>kai-ry</code> は同じ扱い）。<br>'
@@ -1658,6 +1741,11 @@ const CFG_DEF={
     d:'上位10%／20%を判定するときの比較相手です。<b>月ごと</b>＝同じ月の中だけで順位を付けます（仕様書14章の方式。実カレンダー画像4枚と照合済み）。<b>表示中の全日</b>＝4か月分をまとめて順位を付けます（移植元ツールの方式）。<b>変えると色が変わります</b>。',
     opts:[['month','月ごと（仕様書どおり・推奨）'],['all','表示中の全日をまとめて']]}
 };
+/* v1.0182：利益率（profitRate）は店舗ごとに別の値を持つ。KAIRY は既定を空欄（未設定＝推定利益を出さない）にし、
+   ゆかい屋の 47.5% を引き継がない。ゆかい屋の定義・既定値・表示場所は変えていない。 */
+if(IS_KAIRY) CFG_DEF.profitRate=Object.assign({},CFG_DEF.profitRate,{v:'', g:'shop', text:1,
+  d:'総売上に掛けて「広告費控除前の推定利益」を出すための率です。<b>空欄なら推定利益は計算しません</b>。'
+   +'ゆかい屋とは別の値です（ゆかい屋の 47.5% は使いません）。予算判定には使いません。'});
 let CFG={}; Object.keys(CFG_DEF).forEach(k=>CFG[k]=CFG_DEF[k].v);
 /* v1.0030：expoMorning（18:30に翌朝分を上乗せ）は廃止。保存済みの値があっても読み込まない */
 
@@ -1689,8 +1777,17 @@ const DB={
   holidays:{}     // 'YYYY-MM-DD' -> '予定休' 等（予定された未観測）
 };
 let ATTR='720';
+/* v1.0182：KAIRY（観測型）だけが持つ記録。広告実績（DB.days）とは別の場所に置くので、
+   レポートを入れ直しても消えない。ゆかい屋では読み書きしない（保存キー 'kdb' は KAIRY の保存場所にだけある）。
+     months    'YYYY-MM' -> {plan 当初予定月予算, initial 月初設定予算, setDate, setTime, method, memo}
+     budgetLog [{id, date, time('' = 不明), after 変更後の設定月予算, reason, memo, at}]
+     evLog     [{id, date, time, kind, memo, at}]   KW入札・商品CPC・欠品などの履歴
+     dayNote   'YYYY-MM-DD' -> {stop:'yes'|'no'|''(未確認), memo}
+     rmsUse    [{id, date, prev RMSの当月暫定ご利用金額（前日まで）, memo, at}]   任意 */
+const KDB={months:{}, budgetLog:[], evLog:[], dayNote:{}, rmsUse:[]};
 
 async function saveAll(){ await Store.set('cfg',CFG); await Store.set('db',DB);
+  if(IS_KAIRY){ await Store.set('kdb',KDB); try{ KBAK.save=new Date().toISOString(); await Store.set('kSaveAt',KBAK.save); }catch(e){} }   // v1.0182・v1.0183：最後に変えた時刻（バックアップの注意用）
   if(typeof syncTouch==='function') syncTouch(); }
 /* 0:00予約の「通常額」の正規化（v1.0079）
 
@@ -1721,6 +1818,8 @@ async function loadAll(){
   /* v1.0164：cpcDates が無い時代のデータを引き継ぐ。
      cpcSet に残っている date を拾う（上書きで消えたぶんは戻せないが、
      これまでの取込チェックが見ていたのと同じ範囲は確保できる）。 */
+  /* v1.0182：KAIRY の記録（月予算・予算変更・イベント・停止確認） */
+  if(IS_KAIRY){ const k=await Store.get('kdb'); if(k) Object.keys(KDB).forEach(x=>{ if(k[x]!==undefined) KDB[x]=k[x]; }); await kBakLoad(); }
   if(!DB.cpcDates) DB.cpcDates={};
   if(!Object.keys(DB.cpcDates).length)
     Object.keys(DB.cpcSet||{}).forEach(c=>{ const o=DB.cpcSet[c];
@@ -1765,6 +1864,13 @@ function logLine(msg,cls){
 }
 function blankItem(){ return {ic:0,ia:0,is12:0,io12:0,is720:0,io720:0,
                               kc:0,ka:0,ks12:0,ko12:0,ks720:0,ko720:0,bid:null,kwn:0}; }
+/* v1.0183：その日の CTR 系の値が、いまの商品別（KW別）レポートと同じ取込で入ったものか。
+   v1.0182 より前の版は CTR を知らないので、古い版の端末が同じ日を入れ直すと、
+   クリック数は新しくなるのに CTR は前の取込のまま残る。印が食い違う日の CTR は使わない（表示回数の推定から外す）。 */
+function ctrFresh(d, kind){ const s=((DB.days[d]||{}).src)||{}; kind=kind||'item';
+  return !!s[kind+'_ctr'] && s[kind+'_ctr']===(s[kind+'_stamp']||s[kind]); }
+/* v1.0182：空欄と0を区別して数値にする（空欄・列なし → null） */
+function numOrNull(v){ if(v==null) return null; const s=String(v).trim(); if(s===''||s==='-') return null; const n=toNum(s); return isFinite(n)?n:null; }
 function ensureDay(d){ if(!DB.days[d]) DB.days[d]={items:{},total:null,src:{}}; return DB.days[d]; }
 
 function detectKind(rows){
@@ -1928,7 +2034,7 @@ function ingestItem(rows,name,fileDate){
     if(!dupOK(d,'item',name,stamp)) continue;
     const day=ensureDay(d);
     for(const c in day.items){ const it=day.items[c];
-      it.ic=0;it.ia=0;it.is12=0;it.io12=0;it.is720=0;it.io720=0;it.bid=null; }
+      it.ic=0;it.ia=0;it.is12=0;it.io12=0;it.is720=0;it.io720=0;it.bid=null; delete it.ctr; }
     for(const r of byDate[d]){
       const code=String(r['商品管理番号']||'').trim(); if(!code) continue;
       const it=day.items[code]=day.items[code]||blankItem();
@@ -1936,8 +2042,12 @@ function ingestItem(rows,name,fileDate){
       it.is12+=toNum(r['売上金額(合計12時間)']); it.io12+=toNum(r['売上件数(合計12時間)']);
       it.is720+=toNum(r['売上金額(合計720時間)']); it.io720+=toNum(r['売上件数(合計720時間)']);
       const b=toNum(r['入札単価']); if(b) it.bid=b;
+      /* v1.0182：商品別の CTR(%) をそのまま残す（表示回数の推定用・フェーズ2）。判定には使わない。
+         列が無い・空欄のときは持たない。0.00 は「表示はあったがクリック率が丸めで0」もありうるので 0 のまま残す */
+      const ct=numOrNull(r['CTR(%)']); if(ct!=null) it.ctr=ct;
     }
-    day.src.item=name; day.src.item_stamp=stamp; IMP.item++; IMP.dates.add(d); markTouched(d,'item');
+    day.src.item=name; day.src.item_stamp=stamp; day.src.item_ctr=stamp||name;   // v1.0183：CTR を入れた取込の印（古い版が入れ直すと食い違うので、古い CTR を見分けられる）
+    IMP.item++; IMP.dates.add(d); markTouched(d,'item');
     logLine('  ✓ 商品別 '+d+' ('+byDate[d].length+'行'+(stamp?' / 実行日時 '+stamp:'')+')'+(IMP.repl?'（既存を置き換え）':''),'s');
   }
 }
@@ -1952,7 +2062,7 @@ function ingestKw(rows,name,fileDate){
     if(!dupOK(d,'kw',name,stamp)) continue;
     const day=ensureDay(d);
     for(const c in day.items){ const it=day.items[c];
-      it.kc=0;it.ka=0;it.ks12=0;it.ko12=0;it.ks720=0;it.ko720=0;it.kwn=0; }
+      it.kc=0;it.ka=0;it.ks12=0;it.ko12=0;it.ks720=0;it.ko720=0;it.kwn=0; delete it.kimp; delete it.kctrNa; }
     for(const r of byDate[d]){
       const code=String(r['商品管理番号']||'').trim(); if(!code) continue;
       const it=day.items[code]=day.items[code]||blankItem();
@@ -1960,8 +2070,17 @@ function ingestKw(rows,name,fileDate){
       it.ks12+=toNum(r['売上金額(合計12時間)']); it.ko12+=toNum(r['売上件数(合計12時間)']);
       it.ks720+=toNum(r['売上金額(合計720時間)']); it.ko720+=toNum(r['売上件数(合計720時間)']);
       it.kwn++;
+      /* v1.0182：KW広告の表示回数の推定材料。KW別レポートは1行＝商品×キーワードで、CTR は行ごとにある。
+         行ごとに クリック ÷ CTR を足した値（kimp）と、クリックはあるのに CTR が0・空欄で推定できない行数（kctrNa）を残す。
+         CTR どうしの引き算・単純平均はしない。判定には使わない。 */
+      const kcl=toNum(r['クリック数(合計)']), kct=numOrNull(r['CTR(%)']);
+      if(kct!=null||r['CTR(%)']!==undefined){
+        if(kcl>0 && kct>0) it.kimp=(it.kimp||0)+kcl/(kct/100);
+        else if(kcl>0) it.kctrNa=(it.kctrNa||0)+1;
+      }
     }
-    day.src.kw=name; day.src.kw_stamp=stamp; IMP.kw++; IMP.dates.add(d); markTouched(d,'kw');
+    day.src.kw=name; day.src.kw_stamp=stamp; day.src.kw_ctr=stamp||name;   // v1.0183
+    IMP.kw++; IMP.dates.add(d); markTouched(d,'kw');
     logLine('  ✓ KW別 '+d+' ('+byDate[d].length+'行)'+(IMP.repl?'（既存を置き換え）':''),'s');
   }
 }
@@ -1976,7 +2095,7 @@ function ingestDaily(rows,name,fileDate){
     const day=ensureDay(d);
     day.total={ clicks:toNum(r['クリック数(合計)']), cost:toNum(r['実績額(合計)']),
       sales720:toNum(r['売上金額(合計720時間)']), orders720:toNum(r['売上件数(合計720時間)']),
-      disc:r['割引後実績額'] };
+      disc:r['割引後実績額'], ctr:r['CTR(%)'] };   // v1.0182：CTR も元の表記のまま残す
     day.src.daily=name; day.src.daily_stamp=stamp; IMP.daily++; IMP.dates.add(d);
   }
   logLine('  ✓ 全体日次 '+name.replace(/^.*[\/\\]/,''),'s');
@@ -4198,6 +4317,7 @@ function ul(list){ const u=el('ul'); u.style.margin='4px 0 0'; u.style.paddingLe
    ダッシュボード
    ========================================================================= */
 function renderDash(){
+  if(IS_KAIRY) return;   // v1.0182：ゆかい屋専用の画面。KAIRY では描かない
   const di=$('#dgDate');
   if(!di.value) di.value = AGG.dates.length? addDays(AGG.dates[AGG.dates.length-1],1) : ymd(new Date());
   const today=di.value;
@@ -4492,6 +4612,7 @@ function dyLeaveOk(){
   return false;
 }
 function renderDay(){
+  if(IS_KAIRY) return;   // v1.0182：ゆかい屋専用の画面。KAIRY では描かない
   if(!$('#dyDate').value) $('#dyDate').value=ymd(new Date());
   const d=dyDate();
   if(d!==DYLASTDATE){ DYLASTDATE=d; DYMANUAL=false; }
@@ -6351,6 +6472,7 @@ function c4Model(){
 }
 
 function renderCal4(){
+  if(IS_KAIRY) return;   // v1.0182：ゆかい屋専用の画面。KAIRY では描かない
   const bi=$('#c4Base');
   if(!C4MANUAL){
     const want=AGG.dates.length?AGG.dates[AGG.dates.length-1]:ymd(new Date());
@@ -6664,7 +6786,8 @@ function syncSaveCfg(){
     owner:SYNC.owner, repo:SYNC.repo, branch:SYNC.branch, path:SYNC.path,
     token:SYNC.token, name:SYNC.name, auto:SYNC.auto?1:0 }));
 }
-function syncReady(){ return !!(SYNC.owner && SYNC.repo && SYNC.path); }
+/* v1.0182：共有はゆかい屋だけ。KAIRY は読み込みも保存もしない（Public リポジトリへの配置は承認待ち） */
+function syncReady(){ return !!(SHOPINFO.sync && SYNC.owner && SYNC.repo && SYNC.path); }
 /** 保存者の名前。トークンを全員で共有する運用ではGitHubの名前が全員同じになるので、
  *  各自が入れた表示名を優先する（v1.0050） */
 function syncWho(){ return (SYNC.name||'').trim() || SYNC.who || ''; }
@@ -6784,6 +6907,7 @@ async function ghErr(res){
 }
 /** リモートの中身とSHAを取る。トークンが無ければ raw から読む（SHAは取れない＝読み取り専用） */
 async function ghPull(){
+  if(!SHOPINFO.sync) throw new Error(SHOPINFO.name+' は共有を使いません');   // v1.0182：念のための二重の歯止め
   if(SYNC.token){
     const meta=await fetchT(ghUrl()+'?ref='+encodeURIComponent(SYNC.branch),{headers:ghHeaders(),cache:'no-store'});
     if(meta.status===404) return {text:null, sha:null, missing:true};
@@ -6802,6 +6926,7 @@ async function ghPull(){
   return {text:await r.text(), sha:null, missing:false};
 }
 async function ghPut(text, sha, message){
+  if(!SHOPINFO.sync) throw new Error(SHOPINFO.name+' は共有を使いません');   // v1.0182：念のための二重の歯止め
   const res=await fetchT(ghUrl(),{method:'PUT',headers:Object.assign({'Content-Type':'application/json'},ghHeaders()),
     body:JSON.stringify({message, content:b64utf8(text), branch:SYNC.branch, sha:sha||undefined})});
   if(!res.ok) throw await ghErr(res);
@@ -6814,6 +6939,7 @@ async function ghWho(){
     if(!r.ok) return ''; const j=await r.json(); return j.login||''; }catch(e){ return ''; }
 }
 async function ghLog(n){
+  if(!SHOPINFO.sync) throw new Error(SHOPINFO.name+' は共有を使いません');   // v1.0182：念のための二重の歯止め
   try{
     const u='https://api.github.com/repos/'+SYNC.owner+'/'+SYNC.repo+'/commits?path='+
       encodeURIComponent(SYNC.path)+'&sha='+encodeURIComponent(SYNC.branch)+'&per_page='+(n||8);
@@ -6828,6 +6954,7 @@ async function ghLog(n){
 
 /** 指定したコミット時点の内容を読む（過去の版に戻すために使う） */
 async function ghAt(sha){
+  if(!SHOPINFO.sync) throw new Error(SHOPINFO.name+' は共有を使いません');   // v1.0182：念のための二重の歯止め
   const r=await fetchT(ghUrl()+'?ref='+encodeURIComponent(sha),
     {headers:ghHeaders('application/vnd.github.raw'),cache:'no-store'});
   if(!r.ok) throw await ghErr(r);
@@ -6941,6 +7068,7 @@ function fmtStamp(iso){
 
 /* ---------- 画面 ---------- */
 function renderSync(){
+  if(!SHOPINFO.sync){ const c=$('#syChip'); if(c){ c.textContent='共有なし'; c.className='tag t-grey'; } return; }   // v1.0182：KAIRY
   const box=$('#syStatus'); if(!box) return;
   const chip=$('#syChip');
   if(chip){
@@ -7059,6 +7187,589 @@ function bindSync(){
   ghWho().then(w=>{ SYNC.who=w; renderSync(); });
   renderSync();
 }
+
+/* =========================================================================
+   KAIRYモード（v1.0182・フェーズ1a：記録の土台）
+   -------------------------------------------------------------------------
+   KAIRY は「月初に予定月予算を一括で入れ、月の途中は原則触らない」観測用の店舗。
+   日単位の記録だけで回す。時間帯の入力・予算追加の判定・提案は一切しない。
+
+   ・広告実績は「＋ レポート追加」でゆかい屋と同じレポートを入れる（DB.days、何日分まとめても可）
+   ・月予算・予算変更・イベント・停止確認・RMSの利用額は KDB に置く（レポートを入れ直しても消えない）
+   ・累計・消化率・残予算・日割り額は、その都度レポートから計算する（保存しない）
+   ・未取込の日を0円とみなさない。途中に未取込の日があれば、その先の累計・消化率は出さない
+   ・その日の設定月予算は「その時点までの設定の記録」だけから決める。あとの変更で前の日の値は変わらない
+     開始時点：前日までの記録＋その日の 0:00 の記録。その日に時刻不明の記録があれば、開始時点は「不明」（推測しない）
+     終了時点：その日までの記録の最後
+   ・予算消化率の基準は当面「実績額(合計)」。割引後実績額も並べ、RMSの当月暫定ご利用金額（任意入力）との差を出す
+   ・売上・注文・ROAS・CVR・CPA は 720時間計測の確定状況（確定／未確定／要確認）を必ず添える
+
+   ゆかい屋の判定・しきい値・データには一切関与しない（このファイルの関数はゆかい屋では画面に何も出さない）。
+   ========================================================================= */
+const KEV_KINDS=['KW入札額の変更','商品CPCの変更','KWの追加・削除','広告対象商品の変更','商品の欠品','販売価格の変更',
+  'クーポン施策','セール・ポイント施策','その他の特記事項'];
+const KMETHODS=['一括投入','分割投入','その他','不明'];
+let KMON=null;   // 表示中の月 'YYYY-MM'
+
+function kEsc(s){ return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function kId(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
+function kDays(ym){ const [y,m]=ym.split('-').map(Number); return new Date(y,m,0).getDate(); }
+function kYm(d){ return d.slice(0,7); }
+function kNum(v){ return (v==null||v==='')?null:(isFinite(+v)?+v:null); }
+function kPct(x,dig){ return x==null||!isFinite(x)?'—':(x*100).toFixed(dig==null?2:dig)+'%'; }
+function kYen(x){ return x==null||!isFinite(x)?'—':yen(Math.round(x)); }
+function kInt(x){ return x==null||!isFinite(x)?'—':num(Math.round(x)); }
+function kTmin(t){ if(!t) return null; const m=String(t).match(/^(\d{1,2}):(\d{2})/); return m?(+m[1])*60+(+m[2]):null; }
+
+/* ---------- 設定月予算の記録（月初設定＋変更の記録） ---------- */
+function kBudgetEvents(){
+  const ev=[];
+  Object.keys(KDB.months).forEach(ym=>{ const m=KDB.months[ym];
+    if(m && kNum(m.initial)!=null && m.setDate) ev.push({date:m.setDate, time:m.setTime||'', after:+m.initial, kind:'月初設定', ym, at:m.at||''}); });
+  (KDB.budgetLog||[]).forEach(b=>{ if(b && b.date && kNum(b.after)!=null)
+    ev.push({date:b.date, time:b.time||'', after:+b.after, kind:'変更', id:b.id, reason:b.reason||'', memo:b.memo||'', at:b.at||''}); });
+  /* 同じ日の中は時刻順。時刻不明は最後（入れた順） */
+  ev.sort((a,b)=> a.date!==b.date ? (a.date<b.date?-1:1)
+    : ((kTmin(a.time)==null?1e4:kTmin(a.time))-(kTmin(b.time)==null?1e4:kTmin(b.time))) || (a.at<b.at?-1:a.at>b.at?1:0));
+  return ev;
+}
+/** その日の設定月予算：start（0:00 時点）・end（その日の最後）・changed（その日のうちに変わった） */
+function kBudgetOn(d, EV){
+  EV=EV||kBudgetEvents();
+  let start=null, end=null, changed=false, unknownTime=false;
+  for(const e of EV){
+    if(e.date<d || (e.date===d && kTmin(e.time)===0)) start=e.after;
+    if(e.date<=d) end=e.after;
+    if(e.date===d && kTmin(e.time)!==0){ changed=true; if(kTmin(e.time)==null) unknownTime=true; }
+  }
+  /* 時刻不明の変更があった日は、0:00 に変えたのか日中に変えたのか分からないので、開始時点の予算は出さない */
+  return {start: unknownTime?null:start, end, changed, unknownTime};
+}
+/** 前の記録（変更前の値）。同じ記録を除いた、それより前の最後の値 */
+function kBudgetBefore(e, EV){
+  let v=null;
+  for(const x of EV){ if(x===e) break; v=x.after; }
+  return v;
+}
+
+/* ---------- 日別の行 ---------- */
+function kDayCost(d){
+  const D=DB.days[d];
+  if(D && D.total && D.total.cost!=null) return {cost:+D.total.cost, disc:numOrNull(D.total.disc), src:'全体日次'};
+  const A=AGG.day[d];
+  if(A) return {cost:A.alla, disc:null, src:'商品別'};
+  return null;
+}
+function kMatur(d){
+  const H=(DB.dayHist||{})[d]; if(H&&H.status) return H.status;
+  const s=((DB.days[d]||{}).src)||{};
+  if(s.item&&s.kw) return maturity(d,s.item_stamp,s.kw_stamp).status;
+  return null;
+}
+function kMonthRows(ym){
+  const nd=kDays(ym), today=todayJst(), EV=kBudgetEvents(), rows=[];
+  let cum=0, cumDisc=0, broken=false, brokenDisc=false;
+  for(let i=1;i<=nd;i++){
+    const d=ym+'-'+String(i).padStart(2,'0');
+    const B=kBudgetOn(d,EV), C=kDayCost(d), A=AGG.day[d]||null;
+    const r={date:d, i, wd:'日月火水木金土'[parseDate(d).getDay()], dtype:dayType(d), future:d>today,
+      bStart:B.start, bEnd:B.end, changed:B.changed, unknownTime:B.unknownTime,
+      cost:C?C.cost:null, disc:C?C.disc:null, costSrc:C?C.src:null, A, mat:A?kMatur(d):null,
+      note:(KDB.dayNote||{})[d]||{}};
+    r.cumPrev = broken?null:cum;
+    r.cumPrevDisc = brokenDisc?null:cumDisc;
+    if(C){ if(!broken) cum+=C.cost; if(!brokenDisc){ if(C.disc!=null) cumDisc+=C.disc; else brokenDisc=true; } }
+    else { broken=true; brokenDisc=true; }
+    r.cumEnd = (C&&!broken)?cum:null;
+    r.cumEndDisc = (C&&!brokenDisc)?cumDisc:null;
+    r.daysLeft = nd-i+1;
+    r.rateStart = (r.cumPrev!=null&&r.bStart>0)?r.cumPrev/r.bStart:null;
+    r.rateEnd   = (r.cumEnd!=null&&r.bEnd>0)?r.cumEnd/r.bEnd:null;
+    r.remStart  = (r.cumPrev!=null&&r.bStart!=null)?r.bStart-r.cumPrev:null;
+    r.remEnd    = (r.cumEnd!=null&&r.bEnd!=null)?r.bEnd-r.cumEnd:null;
+    r.perDay    = (r.remStart!=null&&r.remStart>0)?r.remStart/r.daysLeft:null;    // 分母0以下は出さない
+    r.ratio     = (r.perDay>0&&r.cost!=null)?r.cost/r.perDay:null;
+    /* 予算到達は実額で判定（管理画面の丸めた%は使わない） */
+    r.reach = (r.cumEnd!=null&&r.bEnd!=null) ? (r.cumPrev!=null&&r.bStart!=null&&r.cumPrev>=r.bStart ? '開始時点で到達済み'
+      : (r.cumEnd>=r.bEnd ? '到達' : '未到達')) : null;
+    rows.push(r);
+  }
+  return rows;
+}
+/** 区分別の合計と比率（日別比率の平均ではなく、合計から計算し直す） */
+function kSum(list){
+  const z=()=>({cost:0,clicks:0,orders:0,sales:0});
+  const T={kw:z(), c20:z(), all:z(), n:0, mat:{'確定':0,'未確定':0,'要確認':0,'不明':0}};
+  list.forEach(r=>{ const A=r.A; if(!A) return; T.n++;
+    T.kw.cost+=A.kwa; T.kw.clicks+=A.kwc; T.kw.orders+=A.kwo; T.kw.sales+=A.kws;
+    T.c20.cost+=A.c20a; T.c20.clicks+=A.c20c; T.c20.orders+=A.c20o; T.c20.sales+=A.c20s;
+    T.all.cost+=A.alla; T.all.clicks+=A.allc; T.all.orders+=A.allo; T.all.sales+=A.alls;
+    T.mat[r.mat||'不明']=(T.mat[r.mat||'不明']||0)+1; });
+  return T;
+}
+function kRatios(o){
+  return {cpc:o.clicks>0?o.cost/o.clicks:null, cvr:o.clicks>0?o.orders/o.clicks:null,
+          cpa:o.orders>0?o.cost/o.orders:null, roas:o.cost>0?o.sales/o.cost:null};
+}
+/** 売上系の確定状況の注記。複数日の合計に未確定・要確認が混ざっていればそう書く */
+function kMatNote(mat){
+  const a=[]; if(mat['未確定']) a.push('未確定'+mat['未確定']+'日'); if(mat['要確認']) a.push('要確認'+mat['要確認']+'日');
+  if(mat['不明']) a.push('確定状況不明'+mat['不明']+'日');
+  return a.length?'暫定（'+a.join('・')+'を含む）':'確定';
+}
+function kMatTag(s){
+  if(!s) return '';
+  const c=s==='確定'?'t-ok':(s==='未確定'?'t-warn':'t-grey');
+  return ' <span class="tag '+c+'" title="720時間計測の確定状況">'+(s==='確定'?'確定':s==='未確定'?'暫定':'要確認')+'</span>';
+}
+
+/* ---------- 画面 ---------- */
+function kMonthList(){
+  const t=todayJst().slice(0,7), set=new Set([t]);
+  const next=(()=>{ const d=parseDate(t+'-01'); d.setMonth(d.getMonth()+1); return ymd(d).slice(0,7); })();
+  set.add(next);
+  Object.keys(DB.days).forEach(d=>set.add(kYm(d)));
+  Object.keys(KDB.months).forEach(m=>set.add(m));
+  return [...set].sort().reverse();
+}
+function kPrevYm(ym){ const d=parseDate(ym+'-01'); d.setMonth(d.getMonth()-1); return ymd(d).slice(0,7); }
+
+function renderKairy(){
+  const host=$('#kairyBody'); if(!host) return;
+  if(!IS_KAIRY){ host.innerHTML=''; return; }
+  if(!KMON) KMON=todayJst().slice(0,7);
+  host.innerHTML='';
+  const ym=KMON, M=KDB.months[ym]||null, rows=kMonthRows(ym), EV=kBudgetEvents();
+
+  /* 月の選択 */
+  const top=el('div','row'); top.style.marginBottom='10px';
+  const lb=el('label','f','表示する月'), sel=el('select'); sel.id='kMon';
+  kMonthList().forEach(m=>{ const o=el('option',null,m.replace('-','年')+'月'+(KDB.months[m]?'':'（未設定）')); o.value=m; sel.appendChild(o); });
+  sel.value=ym; sel.onchange=()=>{ KMON=sel.value; renderKairy(); };
+  lb.appendChild(sel); top.appendChild(lb);
+  host.appendChild(top);
+  const bk=kBakBox(); if(bk) host.insertBefore(bk, top);   // v1.0183：バックアップの注意
+
+  /* 1. 月の設定 */
+  const c1=el('div','card'); c1.appendChild(el('h3',null,'① 月の予算設定（月初に1回）'));
+  const pv=KDB.months[kPrevYm(ym)]||{};
+  const v=M||{plan:pv.plan, initial:pv.initial, method:pv.method||'一括投入', setDate:ym+'-01', setTime:'', memo:''};
+  const g=el('div','grid g4');
+  const fld=(lab,id,type,val,tip)=>{ const L=el('label','f'); L.appendChild(el('span',null,lab)); const i=el('input'); i.id=id; i.type=type;
+    if(type==='number'){ i.step='1000'; i.min='0'; } i.value=val==null?'':val; if(tip) L.title=tip; L.appendChild(i); g.appendChild(L); return i; };
+  const iPlan=fld('当初予定月予算（円）','kPlan','number',v.plan,'この月に使う予定だった額。均等消化ラインの基準。月の途中で設定を変えても、この値は変えません');
+  const iInit=fld('月初設定予算（円）','kInit','number',v.initial,'月初にRMSの継続月予算へ入れた額');
+  const iDate=fld('月初設定日','kSetDate','date',v.setDate,'RMSで月初の予算を入れた日。前月中に入れた場合はその日');
+  const iTime=fld('設定時刻（分かれば）','kSetTime','time',v.setTime,'0:00 ちょうどか前月中なら、その月1日の開始時点から有効とみなします。時刻不明で1日に入れた場合、1日の開始時点の予算は「不明」になります');
+  const Lm=el('label','f'); Lm.appendChild(el('span',null,'予算運用方式')); const iMeth=el('select'); iMeth.id='kMethod';
+  KMETHODS.forEach(x=>{ const o=el('option',null,x); o.value=x; iMeth.appendChild(o); }); iMeth.value=v.method||'一括投入'; Lm.appendChild(iMeth); g.appendChild(Lm);
+  const Lo=el('label','f'); Lo.style.gridColumn='span 3'; Lo.appendChild(el('span',null,'備考')); const iMemo=el('input'); iMemo.id='kMonMemo'; iMemo.type='text'; iMemo.value=v.memo||''; Lo.appendChild(iMemo); g.appendChild(Lo);
+  c1.appendChild(g);
+  const r1=el('div','row'); r1.style.marginTop='8px';
+  const bSave=el('button','btn sm',M?'月の設定を更新する':'この月の設定を保存する'); bSave.id='kMonSave';
+  bSave.onclick=async()=>{
+    const init=kNum(iInit.value), plan=kNum(iPlan.value);
+    if(init==null){ alert('月初設定予算を入れてください。'); return; }
+    if(!iDate.value){ alert('月初設定日を入れてください。'); return; }
+    KDB.months[ym]={plan, initial:init, setDate:iDate.value, setTime:iTime.value||'', method:iMeth.value, memo:iMemo.value.trim(),
+      at:(M&&M.at)||new Date().toISOString(), upd:new Date().toISOString()};
+    await saveAll(); renderKairy(); toast(ym+' の予算設定を保存しました');
+  };
+  r1.appendChild(bSave);
+  if(!M) r1.appendChild(el('span','small muted',pv.initial!=null?'前の月の値を入れてあります。同じならそのまま保存してください。':'まだ保存していません。'));
+  c1.appendChild(r1);
+  /* この月のまとめ */
+  const last=[...rows].reverse().find(r=>r.cost!=null);
+  const cur=kBudgetOn(last?last.date:(ym+'-01'),EV).end;
+  const sm=el('div','kstat');
+  const stat=(lab,val,sub)=>{ const b=el('div','kst'); b.appendChild(el('div','l',lab)); const x=el('div','v'); x.innerHTML=val; b.appendChild(x); if(sub) b.appendChild(el('div','s',sub)); sm.appendChild(b); };
+  stat('現在の設定月予算', kYen(EV.length?EV[EV.length-1].after:null), '記録の最後の値');
+  stat('累計広告実績額', last?kYen(last.cumEnd):'—', last?(last.cumEnd==null?'途中に未取込の日があるため出しません':last.date+' まで（実績額(合計)）'):'まだ取り込んでいません');
+  stat('月予算に対する消化率', last?kPct(last.rateEnd):'—', last&&last.bEnd!=null?'設定月予算 '+kYen(last.bEnd)+' に対して':'');
+  stat('残予算', last?kYen(last.remEnd):'—', last?'月末まで残り '+(last.daysLeft-1)+'日':'');
+  c1.appendChild(sm);
+  host.appendChild(c1);
+  /* v1.0183：グラフ2つ */
+  host.appendChild(kChartPace(ym, rows, M));
+  host.appendChild(kChartDaily(ym, rows));
+
+  /* 2. 日別 */
+  const c2=el('div','card'); c2.appendChild(el('h3',null,'② 日別の予算消化（'+ym.replace('-','年')+'月）'));
+  const lead=el('div','small muted'); lead.style.marginBottom='6px';
+  lead.innerHTML='広告費は全体日次レポートの<b>実績額(合計)</b>（無い日は商品別の合計）。未取込の日は0円とみなさず、その先の累計・消化率は出しません。'
+    +'開始時点＝その日の0:00、終了時点＝その日の最後。<b>予算到達は実額で判定</b>します（管理画面の丸めた%は使いません）。'
+    +'「予算到達していない」は「配信が制限されていない」とは限りません。';
+  c2.appendChild(lead);
+  const wrap=el('div','tblwrap kwrap'); const tb=el('table','ktbl'); tb.id='kDaily';
+  const H=['日付','曜','日タイプ','設定月予算（開始→終了）','当日広告費','割引後実績額','累計（前日まで）','累計（当日まで）',
+    '消化率 開始','消化率 終了','残予算 開始','残予算 終了','残日数','残予算の日割り','日割りに対する比率','予算到達（数値上）','広告停止の確認','備考'];
+  const thr=el('tr'); H.forEach(h=>thr.appendChild(el('th',null,h))); const th=el('thead'); th.appendChild(thr); tb.appendChild(th);
+  const tbody=el('tbody');
+  rows.forEach(r=>{
+    const tr=el('tr'); tr.dataset.date=r.date; if(r.future) tr.className='fut'; if(r.changed) tr.classList.add('chg');
+    const td=(h,cls,tip)=>{ const c=el('td',cls||null); c.innerHTML=h; if(tip) c.title=tip; tr.appendChild(c); return c; };
+    td(r.date.slice(5).replace('-','/'),'d'); td(r.wd); td(dtLabel(r.dtype));
+    const bs=r.bStart==null?(r.unknownTime?'不明':'—'):kYen(r.bStart), be=r.bEnd==null?'—':kYen(r.bEnd);
+    td((r.changed?bs+' → '+be+' <span class="tag t-warn">当日変更あり</span>':be),'n',
+      r.unknownTime?'この日に時刻不明の予算の記録があるため、開始時点の予算は推測しません':'');
+    const miss = !r.future && r.cost==null;
+    td(r.cost==null?(miss?'<span class="muted">未取込</span>':''):kYen(r.cost)+(r.costSrc==='商品別'?' <span class="tag t-grey" title="全体日次レポートが無いため商品別の合計">商品別</span>':''),'n');
+    td(r.disc==null?(r.cost==null?'':'<span class="muted">—</span>'):kYen(r.disc),'n');
+    td(r.cost==null&&r.future?'':kYen(r.cumPrev),'n'); td(r.cost==null?'':kYen(r.cumEnd),'n');
+    td(r.cost==null&&r.future?'':kPct(r.rateStart),'n'); td(r.cost==null?'':kPct(r.rateEnd),'n');
+    td(r.cost==null&&r.future?'':kYen(r.remStart),'n'); td(r.cost==null?'':kYen(r.remEnd),'n');
+    td(String(r.daysLeft),'n');
+    td(r.cost==null&&r.future?'':kYen(r.perDay),'n',r.remStart!=null&&r.remStart<=0?'残予算が0以下のため出しません':'');
+    td(r.ratio==null?'':kPct(r.ratio,0),'n');
+    td(r.reach==null?'':(r.reach==='未到達'?'未到達':'<b style="color:var(--bad)">'+r.reach+'</b>'));
+    const sc=td(''); const ss=el('select'); ss.className='kstop'; ss.dataset.date=r.date;
+    [['','未確認'],['yes','停止確認あり'],['no','確認した範囲では停止なし']].forEach(([v,l])=>{ const o=el('option',null,l); o.value=v; ss.appendChild(o); });
+    ss.value=r.note.stop||'';
+    ss.onchange=async()=>{ kNoteSet(r.date,{stop:ss.value}); await saveAll(); toast(r.date+'：'+ss.options[ss.selectedIndex].text); };
+    sc.appendChild(ss);
+    const mc=td(''); const mi=el('input'); mi.type='text'; mi.className='kmemo'; mi.dataset.date=r.date; mi.value=r.note.memo||'';
+    mi.onchange=async()=>{ kNoteSet(r.date,{memo:mi.value.trim()}); await saveAll(); toast(r.date+' の備考を保存しました'); };
+    mc.appendChild(mi);
+    tbody.appendChild(tr);
+  });
+  tb.appendChild(tbody); wrap.appendChild(tb); c2.appendChild(wrap);
+  const nUnk=rows.filter(r=>!r.future&&r.cost!=null&&!(r.note.stop)).length;
+  c2.appendChild(el('div','small muted','広告停止の確認：「未確認」は「停止なし」として数えません（この月の未確認 '+nUnk+'日）。'));
+  host.appendChild(c2);
+
+  /* 3. 広告区分別 */
+  const c3=el('div','card'); c3.appendChild(el('h3',null,'③ 広告区分別（KW広告／20円広告）'));
+  const l3=el('div','small muted'); l3.style.marginBottom='6px';
+  l3.innerHTML='20円 ＝ 商品別 − KW別。CPC・CVR・CPA・ROAS は日ごとの比率の平均ではなく、広告費・クリック・注文・売上の<b>合計から計算</b>します。'
+    +'売上・注文は720時間計測で、<span class="tag t-warn">暫定</span>は後から増えます。';
+  c3.appendChild(l3);
+  const w3=el('div','tblwrap kwrap'); const t3=el('table','ktbl'); t3.id='kType';
+  const h3=['日付','確定状況'];
+  ['KW','20円'].forEach(k=>['広告費','クリック','注文','広告売上','CPC','CVR','CPA','ROAS'].forEach(x=>h3.push(k+' '+x)));
+  const tr3=el('tr'); h3.forEach(h=>tr3.appendChild(el('th',null,h))); const th3=el('thead'); th3.appendChild(tr3); t3.appendChild(th3);
+  const b3=el('tbody');
+  const cells=(tr,o)=>{ const R=kRatios(o);
+    [kYen(o.cost),kInt(o.clicks),kInt(o.orders),kYen(o.sales),R.cpc==null?'—':R.cpc.toFixed(1)+'円',kPct(R.cvr),kYen(R.cpa),kPct(R.roas,0)]
+      .forEach(x=>{ const c=el('td','n'); c.innerHTML=x; tr.appendChild(c); }); };
+  rows.filter(r=>r.A).forEach(r=>{ const tr=el('tr'); tr.dataset.date=r.date;
+    tr.appendChild(el('td','d',r.date.slice(5).replace('-','/'))); const m=el('td'); m.innerHTML=kMatTag(r.mat)||'—'; tr.appendChild(m);
+    cells(tr,{cost:r.A.kwa,clicks:r.A.kwc,orders:r.A.kwo,sales:r.A.kws}); cells(tr,{cost:r.A.c20a,clicks:r.A.c20c,orders:r.A.c20o,sales:r.A.c20s});
+    b3.appendChild(tr); });
+  const T=kSum(rows);
+  if(T.n){ const tr=el('tr','tot'); tr.appendChild(el('td','d','月計（'+T.n+'日）')); const m=el('td'); m.id='kTotMat'; m.innerHTML=kMatNote(T.mat); tr.appendChild(m);
+    cells(tr,T.kw); cells(tr,T.c20); b3.appendChild(tr); }
+  else { const tr=el('tr'); const c=el('td','muted','この月の商品別・KW別レポートはまだありません。'); c.colSpan=h3.length; tr.appendChild(c); b3.appendChild(tr); }
+  t3.appendChild(b3); w3.appendChild(t3); c3.appendChild(w3);
+  host.appendChild(c3);
+
+  /* 4. 予算変更の記録 */
+  host.appendChild(kLogCard({
+    id:'kBud', title:'④ 予算変更の記録（月の途中で変えたときだけ）',
+    lead:'変更後の設定月予算を入れてください。変更前・増減額は記録から自動で出します。'
+      +'<b>変更しても、それより前の日の消化率は変わりません。</b>時刻が分からなければ空欄で構いません（その日の開始時点の予算は「不明」になります）。',
+    fields:[['日付','date','date',todayJst()],['時刻（分かれば）','time','time',''],['変更後の設定月予算（円）','after','number',''],
+            ['理由','reason','text',''],['備考','memo','text','']],
+    add:o=>{ if(!o.date||kNum(o.after)==null){ alert('日付と変更後の設定月予算を入れてください。'); return false; }
+      KDB.budgetLog.push({id:kId(), date:o.date, time:o.time||'', after:kNum(o.after), reason:o.reason, memo:o.memo, at:new Date().toISOString()}); return true; },
+    head:['日付','時刻','種類','変更前','変更後','増減額','理由・備考',''],
+    rows:EV.filter(e=>e.kind==='月初設定'?e.ym===ym:kYm(e.date)===ym).map(e=>{ const bf=kBudgetBefore(e,EV);
+      return {cells:[e.date,e.time||'不明',e.kind,kYen(bf),kYen(e.after),bf==null?'—':(e.after-bf>=0?'+':'−')+yen(Math.abs(e.after-bf)),
+        kEsc([e.reason,e.memo].filter(Boolean).join('／'))],
+        del:e.kind==='変更'?()=>{ KDB.budgetLog=KDB.budgetLog.filter(x=>x.id!==e.id); }:null}; })
+  }));
+
+  /* 5. RMS の当月暫定ご利用金額（任意） */
+  const cum=(d)=>{ const r=kMonthRows(kYm(d)).find(x=>x.date===d); return r?{a:r.cumPrev,b:r.cumPrevDisc}:{a:null,b:null}; };
+  host.appendChild(kLogCard({
+    id:'kRms', title:'⑤ RMSの「当月暫定ご利用金額（前日まで）」との照合（任意）',
+    lead:'入れなくても困りません。たまに入れると、レポートの累計（実績額(合計)・割引後実績額）のどちらがRMSの利用額と合うかが分かります。'
+      +'合うほうを、あとで正式な消化率の基準にします。',
+    fields:[['日付（RMSを見た日）','date','date',todayJst()],['当月暫定ご利用金額（前日まで）','prev','number',''],['備考','memo','text','']],
+    add:o=>{ if(!o.date||kNum(o.prev)==null){ alert('日付と金額を入れてください。'); return false; }
+      KDB.rmsUse.push({id:kId(), date:o.date, prev:kNum(o.prev), memo:o.memo, at:new Date().toISOString()}); return true; },
+    head:['日付','RMS（前日まで）','レポート累計：実績額(合計)','差','レポート累計：割引後実績額','差','備考',''],
+    rows:(KDB.rmsUse||[]).filter(x=>kYm(x.date)===ym).sort((a,b)=>a.date<b.date?-1:1).map(x=>{ const c=cum(x.date);
+      const df=v=>v==null?'—':(x.prev-v>=0?'+':'−')+yen(Math.abs(x.prev-v));
+      return {cells:[x.date,kYen(x.prev),kYen(c.a),df(c.a),kYen(c.b),df(c.b),kEsc(x.memo||'')],
+        del:()=>{ KDB.rmsUse=KDB.rmsUse.filter(y=>y.id!==x.id); }}; })
+  }));
+
+  /* 6. その他のイベント履歴 */
+  host.appendChild(kLogCard({
+    id:'kEv', title:'⑥ その他のイベント履歴',
+    lead:'KW入札・商品CPC・欠品・価格・クーポンなど、広告の数字に響きそうな出来事を残します。セール日程は「イベント設定」で登録します。',
+    fields:[['日付','date','date',todayJst()],['時刻（分かれば）','time','time',''],['種類','kind','select',KEV_KINDS[0],KEV_KINDS],['内容','memo','text','']],
+    add:o=>{ if(!o.date){ alert('日付を入れてください。'); return false; }
+      KDB.evLog.push({id:kId(), date:o.date, time:o.time||'', kind:o.kind, memo:o.memo, at:new Date().toISOString()}); return true; },
+    head:['日付','時刻','種類','内容',''],
+    rows:(KDB.evLog||[]).filter(x=>kYm(x.date)===ym).sort((a,b)=>(a.date+(a.time||'99'))<(b.date+(b.time||'99'))?-1:1).map(x=>({
+      cells:[kEsc(x.date),x.time||'—',kEsc(x.kind),kEsc(x.memo||'')], del:()=>{ KDB.evLog=KDB.evLog.filter(y=>y.id!==x.id); }}))
+  }));
+}
+function kNoteSet(d,patch){
+  const o=Object.assign({}, (KDB.dayNote||{})[d]||{}, patch);
+  if(!o.stop) delete o.stop; if(!o.memo) delete o.memo;
+  if(Object.keys(o).length) KDB.dayNote[d]=o; else delete KDB.dayNote[d];
+}
+/** 入力欄＋一覧のカード（予算変更・RMS照合・イベント履歴で共通） */
+function kLogCard(C){
+  const c=el('div','card'); c.id=C.id;
+  c.appendChild(el('h3',null,C.title));
+  const l=el('div','small muted'); l.style.marginBottom='6px'; l.innerHTML=C.lead; c.appendChild(l);
+  const g=el('div','row'); g.style.flexWrap='wrap'; const inp={};
+  C.fields.forEach(([lab,key,type,val,opts])=>{ const L=el('label','f'); L.appendChild(el('span',null,lab));
+    let i; if(type==='select'){ i=el('select'); opts.forEach(x=>{ const o=el('option',null,x); o.value=x; i.appendChild(o); }); }
+    else { i=el('input'); i.type=type; if(type==='number'){ i.step='1000'; } }
+    i.value=val; i.dataset.k=key; i.id=C.id+'_'+key; L.appendChild(i); g.appendChild(L); inp[key]=i; });
+  const b=el('button','btn sm','記録する'); b.id=C.id+'_add'; b.style.alignSelf='flex-end';
+  b.onclick=async()=>{ const o={}; Object.keys(inp).forEach(k=>o[k]=String(inp[k].value).trim());
+    if(C.add(o)===false) return; await saveAll(); renderKairy(); toast('記録しました'); };
+  g.appendChild(b); c.appendChild(g);
+  const w=el('div','tblwrap'); w.style.marginTop='8px'; const t=el('table','ktbl'); t.id=C.id+'_tbl';
+  const h=el('tr'); C.head.forEach(x=>h.appendChild(el('th',null,x))); const th=el('thead'); th.appendChild(h); t.appendChild(th);
+  const tb=el('tbody');
+  if(!C.rows.length){ const tr=el('tr'); const td=el('td','muted','この月の記録はまだありません。'); td.colSpan=C.head.length; tr.appendChild(td); tb.appendChild(tr); }
+  C.rows.forEach(R=>{ const tr=el('tr'); R.cells.forEach(x=>{ const td=el('td'); td.innerHTML=x==null?'':String(x); tr.appendChild(td); });
+    const td=el('td'); if(R.del){ const x=el('button','btn ghost sm','削除'); x.onclick=async()=>{ if(!confirm('この記録を削除しますか？')) return; R.del(); await saveAll(); renderKairy(); }; td.appendChild(x); }
+    tr.appendChild(td); tb.appendChild(tr); });
+  t.appendChild(tb); w.appendChild(t); c.appendChild(w);
+  return c;
+}
+
+/* ---------- セール日程をゆかい屋からコピー（手動） ----------
+   同じブラウザのゆかい屋の保存場所を読むだけ（書き込まない・自動ではつなげない）。
+   ゆかい屋の保存場所がまだ無いブラウザでは、何も作らずに知らせる。 */
+function kReadYukaiyaEvents(){
+  return new Promise(res=>{
+    let done=false; const fin=v=>{ if(!done){ done=true; res(v); } };
+    try{
+      const rq=indexedDB.open(SHOPS.yukaiya.db);
+      rq.onupgradeneeded=()=>{ try{ rq.transaction.abort(); }catch(e){} fin(null); };   // 無いなら作らない
+      rq.onerror=()=>fin(null);
+      rq.onsuccess=()=>{ const db=rq.result;
+        try{ const t=db.transaction('kv','readonly').objectStore('kv').get('db');
+          t.onsuccess=()=>{ db.close(); fin(t.result&&Array.isArray(t.result.events)?t.result.events:null); };
+          t.onerror=()=>{ db.close(); fin(null); };
+        }catch(e){ db.close(); fin(null); } };
+    }catch(e){ fin(null); }
+  }).then(ev=>{
+    if(ev) return ev;
+    try{ const s=localStorage.getItem(SHOPS.yukaiya.db+':db'); const j=s?JSON.parse(s):null; return j&&Array.isArray(j.events)?j.events:null; }catch(e){ return null; }
+  });
+}
+async function kCopyEvents(){
+  const ev=await kReadYukaiyaEvents();
+  if(!ev||!ev.length){ alert('このブラウザにゆかい屋のセール日程が見つかりませんでした。\n\nいちど店舗を「ゆかい屋」にして開いてから、もう一度押してください。'); return 0; }
+  const key=e=>[e.type,e.from,e.fromTime||'',e.to,e.toTime||''].join('|');
+  const have=new Set((DB.events||[]).map(key));
+  const add=ev.filter(e=>e&&e.from&&e.to&&!have.has(key(e))).map(e=>JSON.parse(JSON.stringify(e)));
+  if(!add.length){ toast('ゆかい屋のセール日程はすべて登録済みです'); return 0; }
+  if(!confirm('ゆかい屋のセール日程から '+add.length+'件 をKAIRYにコピーします。\n（すでにある日程は重ねません。ゆかい屋側は変わりません）')) return 0;
+  DB.events=(DB.events||[]).concat(add);
+  await saveAll(); rebuild(); renderAll(); toast(add.length+'件のセール日程をコピーしました');
+  return add.length;
+}
+
+/* ---------- 店舗ごとの画面の出し分け ---------- */
+function applyShopUI(){
+  document.body.classList.add('shop-'+SHOP);
+  const sel=$('#shopSel');
+  if(sel){ sel.value=SHOP; sel.onchange=()=>{
+      const to=sel.value;
+      if(typeof dyFormDirty==='function' && dyFormDirty()
+         && !confirm('当日チェックに記録していない入力があります。\n店舗を切り替えると、この入力は消えます。\n\n切り替えますか？')){ sel.value=SHOP; return; }
+      if(typeof SYNC!=='undefined' && SYNC.dirty && SYNC.token && syncReady()
+         && !confirm('まだ共有に保存していない変更があります。\n（このブラウザには保存済みです。共有への保存は、あとで「共有に保存する」を押せばできます）\n\n切り替えますか？')){ sel.value=SHOP; return; }
+      shopSwitch(to);
+    }; }
+  document.title=(IS_KAIRY?'KAIRY｜':'')+document.title.replace(/^KAIRY｜/,'');
+  const kt=$('#tabs button[data-tab="kairy"]');
+  if(!IS_KAIRY){ if(kt) kt.style.display='none'; const kc=$('#kEvCopyRow'); if(kc) kc.style.display='none'; return; }
+  /* KAIRY：ゆかい屋専用の画面（当日チェック・提案・4か月暴走日・バックテスト・ダッシュボード）を出さない */
+  ['dash','day','hist','cal4','bt'].forEach(t=>{ const b=$('#tabs button[data-tab="'+t+'"]'); if(b) b.style.display='none';
+    const p=$('#p-'+t); if(p) p.classList.remove('on'); });
+  if(kt){ kt.style.display=''; }
+  $$('#tabs button').forEach(x=>x.classList.toggle('on',x===kt));
+  $$('section.page').forEach(s=>s.classList.toggle('on',s.id==='p-kairy'));
+  /* 設定：店舗まわり（店舗ID・利益率）だけ */
+  $$('#p-cfg > .note, #p-cfg > .card').forEach(x=>x.style.display='none');
+  $$('#p-cfg .grid > .card').forEach(x=>{ if(!x.querySelector('#cfg-ing,#cfg-shop')) x.style.display='none'; });
+  /* 共有ページ：KAIRY は共有しない。ファイルでのバックアップだけ */
+  $$('#p-sync > .card').forEach(x=>{ if(!x.querySelector('#btnExport')) x.style.display='none'; });
+  const sk=$('#syKairy'); if(sk) sk.style.display='';
+  const chip=$('#syChip'); if(chip){ chip.textContent='共有なし'; chip.className='tag t-grey'; }
+  const bs=$('#btnSync'); if(bs) bs.title='KAIRY は共有（GitHub）を使いません。JSON での書き出し・戻しはここから';
+}
+
+/* ---------- 書き出し（分析用zip）に入れる KAIRY の表 ---------- */
+function kExportFiles(from,to){
+  if(!IS_KAIRY) return [];
+  const months=[]; for(let m=from.slice(0,7); m<=to.slice(0,7); ){ months.push(m); const d=parseDate(m+'-01'); d.setMonth(d.getMonth()+1); m=ymd(d).slice(0,7); }
+  const daily=[], types=[];
+  months.forEach(ym=>kMonthRows(ym).forEach(r=>{ if(r.date<from||r.date>to) return;
+    daily.push([r.date,r.wd,dtLabel(r.dtype),r.bStart,r.bEnd,r.changed?'あり':'',r.unknownTime?'時刻不明の変更あり':'',
+      r.cost,r.disc,r.costSrc||'',r.cumPrev,r.cumEnd,r.cumPrevDisc,r.cumEndDisc,
+      r.rateStart==null?'':+(r.rateStart*100).toFixed(4),r.rateEnd==null?'':+(r.rateEnd*100).toFixed(4),
+      r.remStart,r.remEnd,r.daysLeft,r.perDay==null?'':Math.round(r.perDay),r.ratio==null?'':+r.ratio.toFixed(4),r.reach||'',
+      ({yes:'停止確認あり',no:'確認した範囲では停止なし'})[r.note.stop]||'未確認', r.note.memo||'']);
+    if(r.A) types.push([r.date,r.mat||'',r.A.kwa,r.A.kwc,r.A.kwo,r.A.kws,r.A.c20a,r.A.c20c,r.A.c20o,r.A.c20s,r.A.alla,r.A.allc,r.A.allo,r.A.alls]);
+  }));
+  const EV=kBudgetEvents();
+  return [
+    {name:'kairy_daily.csv', text:toCSV(['日付','曜日','日タイプ','設定月予算_開始','設定月予算_終了','当日変更','開始時点の注意',
+      '当日広告実績額(実績額合計)','割引後実績額','広告費の出所','累計_前日まで','累計_当日まで','累計割引後_前日まで','累計割引後_当日まで',
+      '消化率_開始(%)','消化率_終了(%)','残予算_開始','残予算_終了','残日数(当日含む)','残予算の日割り額','日割りに対する比率','予算到達(数値上)','広告停止の確認','備考'],daily)},
+    {name:'kairy_by_type.csv', text:toCSV(['日付','確定状況','KW広告費','KWクリック','KW注文','KW広告売上','20円広告費','20円クリック','20円注文','20円広告売上',
+      '全体広告費','全体クリック','全体注文','全体広告売上'],types)},
+    {name:'kairy_months.csv', text:toCSV(['対象年月','当初予定月予算','月初設定予算','月初設定日','設定時刻','予算運用方式','備考'],
+      Object.keys(KDB.months).sort().map(m=>{ const x=KDB.months[m]; return [m,x.plan,x.initial,x.setDate,x.setTime||'',x.method||'',x.memo||'']; }))},
+    {name:'kairy_budget_log.csv', text:toCSV(['日付','時刻','種類','変更前','変更後','増減額','理由','備考'],
+      EV.map(e=>{ const bf=kBudgetBefore(e,EV); return [e.date,e.time||'',e.kind,bf,e.after,bf==null?'':e.after-bf,e.reason||'',e.memo||'']; }))},
+    {name:'kairy_events_log.csv', text:toCSV(['日付','時刻','種類','内容'],(KDB.evLog||[]).slice().sort((a,b)=>a.date<b.date?-1:1).map(x=>[x.date,x.time||'',x.kind,x.memo||'']))},
+    {name:'kairy_rms_use.csv', text:toCSV(['日付','RMS当月暫定ご利用金額(前日まで)','備考'],(KDB.rmsUse||[]).map(x=>[x.date,x.prev,x.memo||'']))}
+  ];
+}
+
+/* =========================================================================
+   v1.0183（フェーズ1b）：グラフ2つ・バックアップの注意
+   ========================================================================= */
+/* ---------- グラフ（SVG・この画面だけで完結。表示だけで、計算は kMonthRows と同じ値を使う） ----------
+   色：KW＝青 #257de0、20円＝橙 #f47230（色覚の違いでも見分けられる組み合わせ。検証済み）。
+       累計＝青、設定月予算＝橙の階段、均等消化ライン＝灰の破線（基準線なので色を持たせない）。
+   日別の数字は下の表がそのまま「表の形」になっている（色だけに頼らない）。 */
+const KC={kw:'#257de0', c20:'#f47230', none:'#b8bec6', grid:'#e8ebef', axis:'#9aa1ab', text:'#4a5260', ref:'#8a8f98', today:'#e65100'};
+function kMan(v){ if(v==null) return ''; const a=Math.abs(v); return a>=10000?(Math.round(v/1000)/10).toLocaleString()+'万':Math.round(v).toLocaleString(); }
+/** 目盛り4本がきりのよい数になる上限（1・2・2.5・5 ×10^n 刻み） */
+function kNiceMax(v){ if(!(v>0)) return 10000; const raw=v/4, p=Math.pow(10,Math.floor(Math.log10(raw)));
+  for(const m of [1,2,2.5,5,10]) if(m*p>=raw) return m*p*4; return 40*p; }
+function kTip(){ let t=$('#kTip'); if(!t){ t=el('div','ktip'); t.id='kTip'; document.body.appendChild(t); } return t; }
+function kHover(svg, nd, X, W, lines){
+  /* 日ごとの当たり判定（マークより広い）。ホバーで縦線と吹き出し */
+  const tip=kTip(), ns='http://www.w3.org/2000/svg';
+  const cross=document.createElementNS(ns,'line'); cross.setAttribute('class','kcross'); cross.setAttribute('y1',W.t); cross.setAttribute('y2',W.h-W.b);
+  cross.style.display='none'; svg.appendChild(cross);
+  for(let i=1;i<=nd;i++){ const r=document.createElementNS(ns,'rect');
+    const x0=X(i-0.5), x1=X(i+0.5); r.setAttribute('x',x0); r.setAttribute('y',W.t); r.setAttribute('width',Math.max(1,x1-x0)); r.setAttribute('height',W.h-W.t-W.b);
+    r.setAttribute('fill','transparent'); r.dataset.i=i;
+    r.addEventListener('mousemove',e=>{ cross.setAttribute('x1',X(i)); cross.setAttribute('x2',X(i)); cross.style.display='';
+      tip.innerHTML=lines(i); tip.style.display='block';
+      const bx=e.clientX+14, by=e.clientY+12; tip.style.left=Math.min(bx, window.innerWidth-tip.offsetWidth-8)+'px'; tip.style.top=by+'px'; });
+    r.addEventListener('mouseleave',()=>{ cross.style.display='none'; tip.style.display='none'; });
+    svg.appendChild(r); }
+}
+function kSvg(W,inner){ return '<svg viewBox="0 0 '+W.w+' '+W.h+'" width="100%" preserveAspectRatio="xMidYMid meet" role="img" style="display:block;max-height:300px">'+inner+'</svg>'; }
+function kAxes(W,nd,X,Y,ymax,ym){
+  let s='';
+  for(let k=0;k<=4;k++){ const v=ymax*k/4, y=Y(v);
+    s+='<line x1="'+W.l+'" x2="'+(W.w-W.r)+'" y1="'+y+'" y2="'+y+'" stroke="'+KC.grid+'" stroke-width="1"/>'
+      +'<text x="'+(W.l-6)+'" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="'+KC.text+'">'+kMan(v)+'</text>'; }
+  const today=todayJst();
+  for(let i=1;i<=nd;i++){ if(i===1||i%5===0||i===nd)
+    s+='<text x="'+X(i)+'" y="'+(W.h-W.b+15)+'" text-anchor="middle" font-size="11" fill="'+KC.text+'">'+i+'</text>';
+    if(ym+'-'+String(i).padStart(2,'0')===today)
+      s+='<line x1="'+X(i)+'" x2="'+X(i)+'" y1="'+W.t+'" y2="'+(W.h-W.b)+'" stroke="'+KC.today+'" stroke-width="1" stroke-dasharray="2 3"/>'
+        +'<text x="'+X(i)+'" y="'+(W.t-4)+'" text-anchor="middle" font-size="10" fill="'+KC.today+'">今日</text>'; }
+  s+='<line x1="'+W.l+'" x2="'+(W.w-W.r)+'" y1="'+(W.h-W.b)+'" y2="'+(W.h-W.b)+'" stroke="'+KC.axis+'" stroke-width="1"/>';
+  return s;
+}
+function kLegend(items){ return '<div class="kleg">'+items.map(([c,l,kind])=>'<span><i class="'+(kind||'sw')+'" style="'+(kind==='dash'?'border-top-color:':'background:')+c+'"></i>'+l+'</span>').join('')+'</div>'; }
+
+/** グラフ：月間予算消化推移（設定月予算の階段・累計広告実績額・当初予定月予算の均等消化ライン） */
+function kChartPace(ym, rows, M){
+  const nd=rows.length, plan=M&&kNum(M.plan)!=null?+M.plan:null;
+  const W={w:1000,h:280,l:58,r:92,t:18,b:26};
+  const X=i=>W.l+(W.w-W.l-W.r)*i/nd;
+  const hasB=rows.some(r=>r.bEnd!=null), hasC=rows.some(r=>r.cumEnd!=null);
+  const ymax=kNiceMax(Math.max(plan||0, ...rows.map(r=>r.bEnd||0), ...rows.map(r=>r.cumEnd||0))*1.04);
+  const Y=v=>W.t+(W.h-W.t-W.b)*(1-v/ymax);
+  let s=kAxes(W,nd,X,Y,ymax,ym);
+  /* 均等消化ライン：当初予定月予算 ÷ その月の日数 × 経過日数（月の途中で予算を変えても基準のまま） */
+  if(plan!=null){ s+='<line x1="'+X(0)+'" y1="'+Y(0)+'" x2="'+X(nd)+'" y2="'+Y(plan)+'" stroke="'+KC.ref+'" stroke-width="1.5" stroke-dasharray="6 4"/>'
+    +'<text x="'+(X(nd)+6)+'" y="'+(Y(plan)+4)+'" font-size="11" fill="'+KC.text+'">均等消化</text>'; }
+  /* 設定月予算：その日の終了時点の値を階段で。記録の無い日は描かない（推測しない） */
+  if(hasB){ let d='', pen=false;
+    rows.forEach(r=>{ if(r.bEnd==null){ pen=false; return; }
+      if(!pen){ d+='M'+X(r.i-1)+' '+Y(r.bEnd); pen=true; } else d+='V'+Y(r.bEnd);
+      d+='H'+X(r.i); });
+    s+='<path d="'+d+'" fill="none" stroke="'+KC.c20+'" stroke-width="2"/>';
+    rows.filter(r=>r.changed&&r.bEnd!=null).forEach(r=>{ s+='<circle cx="'+X(r.i-0.5)+'" cy="'+Y(r.bEnd)+'" r="4.5" fill="'+KC.c20+'" stroke="#fff" stroke-width="2"/>'; });
+    const lb=[...rows].reverse().find(r=>r.bEnd!=null);
+    s+='<text x="'+(X(nd)+6)+'" y="'+(Y(lb.bEnd)-6)+'" font-size="11" fill="'+KC.text+'">設定月予算</text>'; }
+  /* 累計広告実績額：日の終わりの値。未取込で切れたところから先は描かない */
+  if(hasC){ let d='', pen=false, last=null;
+    rows.forEach(r=>{ if(r.cumEnd==null){ pen=false; return; }
+      if(!pen){ d+='M'+X(r.i-1)+' '+Y(r.cumPrev!=null?r.cumPrev:r.cumEnd); pen=true; }
+      d+='L'+X(r.i)+' '+Y(r.cumEnd); last=r; });
+    s+='<path d="'+d+'" fill="none" stroke="'+KC.kw+'" stroke-width="2" stroke-linejoin="round"/>';
+    if(last) s+='<circle cx="'+X(last.i)+'" cy="'+Y(last.cumEnd)+'" r="4" fill="'+KC.kw+'" stroke="#fff" stroke-width="2"/>'
+      +'<text x="'+(X(last.i)+8)+'" y="'+(Y(last.cumEnd)+14)+'" font-size="11" fill="'+KC.text+'">累計 '+kMan(last.cumEnd)+'</text>'; }
+  const c=el('div','card'); c.id='kChartPace';
+  c.appendChild(el('h3',null,'グラフ：月間予算消化推移（'+ym.replace('-','年')+'月）'));
+  const note=[];
+  if(!hasB) note.push('この月は設定月予算の記録がないため、設定月予算の線と消化率は出しません（推測しません）。');
+  if(plan==null) note.push('当初予定月予算が未入力のため、均等消化ラインは出しません。');
+  if(rows.some(r=>!r.future&&r.cost==null)) note.push('未取込の日から先は累計を描きません。');
+  c.innerHTML+=kLegend([[KC.kw,'累計広告実績額（実績額合計）'],[KC.c20,'設定月予算（その日の終了時点・●は当日変更）'],[KC.ref,'均等消化ライン（当初予定月予算 ÷ 日数）','dash']])
+    +kSvg(W,s)+(note.length?'<div class="small muted">'+note.join(' ')+'</div>':'');
+  const svg=c.querySelector('svg');
+  kHover(svg,nd,X,W,i=>{ const r=rows[i-1];
+    return '<b>'+r.date.slice(5).replace('-','/')+'（'+r.wd+'）</b><br>累計：'+(r.cumEnd==null?(r.cost==null?'未取込':'—'):kYen(r.cumEnd))
+      +'<br>設定月予算：'+(r.changed?(r.bStart==null?'不明':kYen(r.bStart))+' → ':'')+(r.bEnd==null?'記録なし':kYen(r.bEnd))
+      +(plan!=null?'<br>均等消化：'+kYen(plan/nd*i):'')+(r.rateEnd!=null?'<br>消化率：'+kPct(r.rateEnd):''); });
+  return c;
+}
+/** グラフ：日別広告実績額（KW と 20円の積み上げ。区分の無い日は灰色の1本） */
+function kChartDaily(ym, rows){
+  const nd=rows.length, W={w:1000,h:240,l:58,r:92,t:18,b:26};
+  const X=i=>W.l+(W.w-W.l-W.r)*(i-0.5)/nd;
+  const ymax=kNiceMax(Math.max(0,...rows.map(r=>r.A?r.A.kwa+r.A.c20a:(r.cost||0)))*1.08);
+  const Y=v=>W.t+(W.h-W.t-W.b)*(1-v/ymax), H=v=>(W.h-W.t-W.b)*v/ymax;
+  const bw=Math.max(4,(W.w-W.l-W.r)/nd*0.62), base=W.h-W.b;
+  const Xc=i=>W.l+(W.w-W.l-W.r)*(i-0.5)/nd;
+  let s=kAxes(W,nd,i=>Xc(i),Y,ymax,ym);
+  const bar=(x,y,h,col,top)=>{ if(h<=0.5) return '';
+    /* 上端だけ角丸（4px）。下端は基準線に付ける */
+    const r=top?Math.min(4,h,bw/2):0;
+    return '<path d="M'+(x-bw/2)+' '+(y+h)+'V'+(y+r)+(r?'Q'+(x-bw/2)+' '+y+' '+(x-bw/2+r)+' '+y+'H'+(x+bw/2-r)+'Q'+(x+bw/2)+' '+y+' '+(x+bw/2)+' '+(y+r):'H'+(x+bw/2))+'V'+(y+h)+'Z" fill="'+col+'"/>'; };
+  let anyNone=false;
+  const lastI=Math.max(0,...rows.filter(r=>r.cost!=null).map(r=>r.i));   // 「未」は取り込んだ範囲の中の抜けだけに付ける
+  rows.forEach(r=>{ const x=Xc(r.i);
+    if(r.A){ const hk=H(r.A.kwa), hc=H(r.A.c20a), gap=(hk>0.5&&hc>0.5)?2:0;
+      s+=bar(x,base-hk,hk,KC.kw,hc<=0.5); s+=bar(x,base-hk-gap-hc,hc,KC.c20,true); }
+    else if(r.cost!=null&&r.cost>0){ anyNone=true; s+=bar(x,base-H(r.cost),H(r.cost),KC.none,true); }
+    else if(!r.future&&r.cost==null&&r.i<lastI) s+='<text x="'+x+'" y="'+(base-4)+'" text-anchor="middle" font-size="9" fill="'+KC.axis+'">未</text>'; });
+  const c=el('div','card'); c.id='kChartDaily';
+  c.appendChild(el('h3',null,'グラフ：日別広告実績額（KW／20円）'));
+  const leg=[[KC.kw,'KW広告'],[KC.c20,'20円広告']]; if(anyNone) leg.push([KC.none,'区分なし（全体日次だけの日）']);
+  c.innerHTML+=kLegend(leg)+kSvg(W,s)+'<div class="small muted">20円 ＝ 商品別 − KW別。「未」は未取込の日。数字は下の表②③と同じです。</div>';
+  kHover(c.querySelector('svg'),nd,i=>Xc(i),W,i=>{ const r=rows[i-1];
+    if(r.A) return '<b>'+r.date.slice(5).replace('-','/')+'（'+r.wd+'）</b><br>KW：'+kYen(r.A.kwa)+'<br>20円：'+kYen(r.A.c20a)+'<br>合計：'+kYen(r.A.kwa+r.A.c20a);
+    return '<b>'+r.date.slice(5).replace('-','/')+'</b><br>'+(r.cost!=null?'全体：'+kYen(r.cost)+'（区分なし）':'未取込'); });
+  return c;
+}
+
+/* ---------- バックアップの注意（KAIRY は共有しないので、JSON の控えが唯一のバックアップ） ---------- */
+const KBAK_DAYS=7;
+const KBAK={at:null, save:null};
+async function kBakLoad(){ if(!IS_KAIRY) return; try{ KBAK.at=(await Store.get('kBackupAt'))||null; KBAK.save=(await Store.get('kSaveAt'))||null; }catch(e){} }
+function kBakBox(){
+  const hasData=Object.keys(DB.days).length||Object.keys(KDB.months).length||KDB.budgetLog.length;
+  if(!hasData) return null;
+  const now=Date.now(), at=KBAK.at?Date.parse(KBAK.at):null, days=at?Math.floor((now-at)/86400000):null;
+  const changed=!at || (KBAK.save && Date.parse(KBAK.save)>at);
+  const warn=!at || (changed && days>=KBAK_DAYS);
+  const b=el('div','note'); b.id='kBak';
+  if(warn){ b.style.background='#fff4e5'; b.style.borderColor='#f0b26b'; }
+  const when=at?fmtDT(new Date(at))+'（'+(days===0?'今日':days+'日前')+'）':'まだ一度も取っていません';
+  b.innerHTML=(warn?'<b>⚠️ バックアップを取ってください。</b> ':'')+'最終バックアップ：<b>'+when+'</b>'
+    +(at&&changed?'　<span class="muted">その後に変更あり</span>':(at?'　<span class="muted">その後の変更なし</span>':''))
+    +'<br><span class="small muted">KAIRY のデータはこのブラウザにだけあります。ブラウザのデータ削除やパソコンの故障で消えないよう、'+KBAK_DAYS+'日に1回は JSON で控えを取ってください。</span> ';
+  const bt=el('button','btn sm','いま JSON で書き出す'); bt.id='kBakNow'; bt.style.marginLeft='8px';
+  bt.onclick=()=>{ const x=$('#btnExport'); if(x) x.click(); };
+  b.appendChild(bt);
+  return b;
+}
+async function kBakDone(){ if(!IS_KAIRY) return; KBAK.at=new Date().toISOString(); await Store.set('kBackupAt',KBAK.at); renderKairy(); }
 /* =========================================================================
    イベント設定
    ========================================================================= */
@@ -7271,6 +7982,7 @@ function renderKwg(){
   ], rows, {sort:{k:'date',dir:-1}});
 }
 function renderHist(){
+  if(IS_KAIRY) return;   // v1.0182：ゆかい屋専用の画面。KAIRY では描かない
   renderKwg();   // v1.0173
   const sel=$('#hsMonth'), cur=sel.value;
   const months=[...new Set(DB.props.map(p=>p.date.slice(0,7)))].sort().reverse();
@@ -7650,6 +8362,7 @@ function renderBtAsof(thC,thR){
     +'上のタイルは、いまの日別データで材料も結果も見た従来どおりの数字です。</div>';
 }
 function renderBt(){
+  if(IS_KAIRY) return;   // v1.0182：ゆかい屋専用の画面。KAIRY では描かない
   if(AGG.dates.length){
     if(!$('#btFrom').value) $('#btFrom').value=AGG.dates[0];
     if(!$('#btTo').value) $('#btTo').value=AGG.dates[AGG.dates.length-1];
@@ -7947,7 +8660,7 @@ function renderLoad(){
    設定
    ========================================================================= */
 function renderCfg(){
-  const G={ing:'#cfg-ing',goal:'#cfg-goal',morn:'#cfg-morn',rb:'#cfg-rb',cap:'#cfg-cap',day:'#cfg-day',expo:'#cfg-expo',cal:'#cfg-cal',hist:'#cfg-hist'};
+  const G={shop:'#cfg-shop',ing:'#cfg-ing',goal:'#cfg-goal',morn:'#cfg-morn',rb:'#cfg-rb',cap:'#cfg-cap',day:'#cfg-day',expo:'#cfg-expo',cal:'#cfg-cal',hist:'#cfg-hist'};
   Object.values(G).forEach(s=>$(s).innerHTML='');
   Object.keys(CFG_DEF).forEach(k=>{
     const D=CFG_DEF[k], host=$(G[D.g]); if(!host) return;
@@ -8279,11 +8992,11 @@ async function exportZip(from,to){
         r.kwCost,r.kwSales,r.kwRoas,r.kwProfit,r.c20Cost,r.c20Sales,r.c20Roas,r.c20Profit]))},
     {name:'events.csv',        text:toCSV(['種別','開始日','開始時刻','終了日','終了時刻','メモ'],evRows)},
     {name:'settings.json',     text:JSON.stringify(CFG,null,1)},
-    {name:'state.json',        text:JSON.stringify(state)}
-  ];
+    {name:'state.json',        text:JSON.stringify(IS_KAIRY?Object.assign({},state,{kdb:KDB}):state)}
+  ].concat(kExportFiles(from,to));   // v1.0182：KAIRY の日別・予算・イベントの表
   const blob=await makeZip(files);
   const a=el('a'); a.href=URL.createObjectURL(blob);
-  a.download='rpp_navi_分析用データ_'+from.replace(/-/g,'')+'-'+to.replace(/-/g,'')+'.zip';
+  a.download='rpp_navi_'+(IS_KAIRY?'kairy_':'')+'分析用データ_'+from.replace(/-/g,'')+'-'+to.replace(/-/g,'')+'.zip';
   a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000);
   toast('分析用データを書き出しました（'+dates.length+'日ぶん）');
 }
@@ -8360,6 +9073,8 @@ function dyFocusField(sel, tip){
   if(tip) toast(tip);
 }
 function renderAll(){
+  /* v1.0182：KAIRY は観測専用。ゆかい屋の判定・提案の画面は描かない */
+  if(IS_KAIRY){ renderLoad(); renderEv(); renderCfg(); renderKairy(); renderEvRemind(); return; }
   renderLoad(); renderDash(); renderDay(); renderCal4();
   renderEv(); renderHist(); renderBt(); renderCfg();
   renderEvRemind();
@@ -8732,9 +9447,12 @@ function bind(){
     window.scrollTo(0,0); renderSync();
   };
   $('#btnExport').onclick=()=>{
-    const blob=new Blob([JSON.stringify({v:3,cfg:CFG,db:DB})],{type:'application/json'});
+    /* v1.0182：どの店舗のバックアップかを書いておく（戻すときに別店舗へ入れないため）。KAIRY は記録（kdb）も入れる */
+    const out={v:3,shop:SHOP,cfg:CFG,db:DB}; if(IS_KAIRY) out.kdb=KDB;
+    const blob=new Blob([JSON.stringify(out)],{type:'application/json'});
     const a=el('a'); a.href=URL.createObjectURL(blob);
-    a.download='rpp_v3_backup_'+ymd(new Date())+'.json'; a.click();
+    a.download='rpp_v3_backup_'+(IS_KAIRY?'kairy_':'')+ymd(new Date())+'.json'; a.click();
+    if(IS_KAIRY) kBakDone();   // v1.0183：最終バックアップ日時を残す
     setTimeout(()=>URL.revokeObjectURL(a.href),3000); toast('JSONを書き出しました'); };
   $('#btnImport').onclick=()=>{
     const i=el('input'); i.type='file'; i.accept='.json';
@@ -8743,6 +9461,11 @@ function bind(){
       try{ j=JSON.parse(await f.text()); }
       catch(e){ alert('読込に失敗しました：'+e.message); return; }
       if(!j || (!j.db && !j.cfg)){ alert('このツールが書き出したJSONではないようです。'); return; }
+      /* v1.0182：別店舗のバックアップは戻さない。店舗の印が無い古いファイルは、設定の店舗IDで見分ける */
+      const fshop=j.shop || (j.cfg&&j.cfg.shopId?String(j.cfg.shopId).toLowerCase().replace(/[-_\s]/g,''):'');
+      if(fshop && fshop!==SHOP && fshop!==SHOPINFO.shopId){
+        alert('このファイルは「'+((SHOPS[fshop]||{}).name||fshop)+'」のバックアップです。\nいまの店舗（'+SHOPINFO.name+'）には戻せません。\n\nヘッダーで店舗を切り替えてから戻してください。'); return; }
+      if(!fshop && IS_KAIRY){ alert('どの店舗のバックアップか分からないファイルです（店舗の印も店舗IDもありません）。\nKAIRY には戻しません。'); return; }
       /* 復元は現在のデータを丸ごと置き換える。押し間違いで戻せなくなるため、
          いまの中身と読み込む中身を並べて確認してから実行する。 */
       const cnt=o=>({ days:Object.keys((o&&o.days)||{}).length,
@@ -8766,6 +9489,7 @@ function bind(){
       try{
         if(j.cfg) Object.keys(CFG).forEach(k=>{ if(j.cfg[k]!==undefined) CFG[k]=j.cfg[k]; });
         if(j.db) Object.keys(DB).forEach(k=>{ if(j.db[k]!==undefined) DB[k]=j.db[k]; });
+        if(IS_KAIRY && j.kdb) Object.keys(KDB).forEach(k=>{ if(j.kdb[k]!==undefined) KDB[k]=j.kdb[k]; });
         await saveAll(); rebuild(); renderAll(); toast('復元しました');
       }catch(e){ alert('復元に失敗しました：'+e.message); } };
     i.click(); };
@@ -8779,7 +9503,8 @@ window.addEventListener('beforeunload', e=>{
   e.preventDefault(); e.returnValue='';
 });
 (async function boot(){
-  bind(); loadFsz(); loadHistCols(); timePickAll(); initManifest();
+  bind(); applyShopUI(); loadFsz(); loadHistCols(); timePickAll(); initManifest();
+  { const b=$('#kEvCopy'); if(b) b.onclick=kCopyEvents; }   // v1.0182
   try{ await loadAll(); }catch(e){ console.warn(e); }
   rebuild(); renderAll();
   /* v1.0077：期間限定で上げていた通常額を既定に戻した場合だけ知らせる（1回きり） */
@@ -8799,7 +9524,7 @@ window.addEventListener('beforeunload', e=>{
        失敗しても手元のデータでそのまま動く。 */
     syncPull(true);
   }
-  if(!AGG.dates.length){
+  if(!AGG.dates.length && !IS_KAIRY){   // v1.0182：KAIRY は月予算の設定から始めるので観測画面のまま
     $$('#tabs button').forEach(x=>x.classList.remove('on'));
     $$('section.page').forEach(s=>s.classList.toggle('on',s.id==='p-load'));
   }
