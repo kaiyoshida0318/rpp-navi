@@ -703,13 +703,20 @@ body.shop-kairy .tg.pshop{background:#ede4fd;color:#5b21b6}
 input.kneed{border-color:var(--bad)!important;background:#fff5f5}
 .kgo4{margin-top:10px;padding:8px 12px;border-radius:8px;background:#f4effe;border:1px solid #d8c8fb;font-size:12px;line-height:1.6;color:#4c1d95;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
 .kgo4 .small{color:#6b5a99}
+/* v1.0190：② 日別の予算消化の表を横スクロールなしで収める */
+table.ktbl.kdaily th{white-space:normal;line-height:1.25;vertical-align:bottom;padding:3px 4px;font-size:10.5px;text-align:center}
+table.ktbl.kdaily td{padding:2px 4px;font-size:11px}
+table.ktbl.kdaily td.n{line-height:1.3}
+table.ktbl.kdaily select.kstop{width:72px;font-size:10.5px}
+table.ktbl.kdaily input.kmemo{width:100%;min-width:70px;box-sizing:border-box}
+#kDaily td:last-child{width:14%}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="brand">
     <img class="logo" id="btnHome" title="押すと最新の状態に読み込み直して、ダッシュボードに戻ります" src="data:image/png;base64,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" alt="RPP NAVI" width="209" height="72">
-    <span class="ver" id="appVer" title="ビルド 2026-12-01 09:47">v1.0190</span>
+    <span class="ver" id="appVer" title="ビルド 2026-12-01 09:55">v1.0191</span>
   </div>
   <!-- v1.0182：店舗の切り替え。選ぶとその店舗で読み込み直す（店舗ごとに保存場所・設定・共有が別） -->
   <label class="shopsel" title="店舗を切り替えます。店舗ごとにデータ・設定・共有は別々です（切り替えるとページを読み込み直します）">
@@ -7537,17 +7544,20 @@ function renderKairy(){
     +'開始時点＝その日の0:00、終了時点＝その日の最後。<b>予算到達は実額で判定</b>します（管理画面の丸めた%は使いません）。'
     +'「予算到達していない」は「配信が制限されていない」とは限りません。';
   c2.appendChild(lead);
-  const wrap=el('div','tblwrap kwrap'); const tb=el('table','ktbl'); tb.id='kDaily';
-  const H=['日付','曜','日タイプ','設定月予算（開始→終了）','当日広告費','割引後実績額','累計（前日まで）','累計（当日まで）',
-    '消化率 開始','消化率 終了','残予算 開始','残予算 終了','残日数','残予算の日割り','日割りに対する比率','予算到達（数値上）','広告停止の確認','備考'];
-  const thr=el('tr'); H.forEach(h=>thr.appendChild(el('th',null,h))); const th=el('thead'); th.appendChild(thr); tb.appendChild(th);
+  const wrap=el('div','tblwrap kwrap'); const tb=el('table','ktbl kdaily'); tb.id='kDaily';
+  /* v1.0190：横スクロールが出ないよう、長い見出しは2行（<br>）。title に正式な名前 */
+  const H=[['日付'],['曜'],['日タイプ'],['設定月予算<br>開始→終了','その日の0:00時点 → その日の最後の設定月予算'],['当日<br>広告費','全体日次の実績額(合計)'],['割引後<br>実績額'],
+    ['累計<br>前日まで','前日までの累計広告実績額'],['累計<br>当日まで','当日までの累計広告実績額'],['消化率<br>開始','月予算に対する消化率（0:00時点）'],['消化率<br>終了','月予算に対する消化率（その日の最後）'],
+    ['残予算<br>開始'],['残予算<br>終了'],['残<br>日数','当日を含む月末までの日数'],['残予算の<br>日割り','開始時点の残予算 ÷ 残日数'],['日割り<br>比率','当日広告費 ÷ 残予算の日割り'],
+    ['予算到達<br>数値上','実額で判定（管理画面の丸めた%は使わない）'],['広告停止<br>の確認','未確認は「停止なし」と数えません'],['備考']];
+  const thr=el('tr'); H.forEach(([h,t])=>{ const c=el('th'); c.innerHTML=h; if(t) c.title=t; thr.appendChild(c); }); const th=el('thead'); th.appendChild(thr); tb.appendChild(th);
   const tbody=el('tbody');
   rows.forEach(r=>{
     const tr=el('tr'); tr.dataset.date=r.date; if(r.future) tr.className='fut'; if(r.changed) tr.classList.add('chg');
     const td=(h,cls,tip)=>{ const c=el('td',cls||null); c.innerHTML=h; if(tip) c.title=tip; tr.appendChild(c); return c; };
     td(r.date.slice(5).replace('-','/'),'d'); td(r.wd); td(dtLabel(r.dtype));
     const bs=r.bStart==null?(r.unknownTime?'不明':'—'):kYen(r.bStart), be=r.bEnd==null?'—':kYen(r.bEnd);
-    td((r.changed?bs+' → '+be+' <span class="tag t-warn">当日変更あり</span>':be),'n',
+    td((r.changed?bs+' →<br>'+be+'<br><span class="tag t-warn">当日変更あり</span>':be),'n',
       r.unknownTime?'この日に時刻不明の予算の記録があるため、開始時点の予算は推測しません':'');
     const miss = !r.future && r.cost==null;
     td(r.cost==null?(miss?'<span class="muted">未取込</span>':''):kYen(r.cost)+(r.costSrc==='商品別'?' <span class="tag t-grey" title="全体日次レポートが無いため商品別の合計">商品別</span>':''),'n');
@@ -7560,7 +7570,10 @@ function renderKairy(){
     td(r.ratio==null?'':kPct(r.ratio,0),'n');
     td(r.reach==null?'':(r.reach==='未到達'?'未到達':'<b style="color:var(--bad)">'+r.reach+'</b>'));
     const sc=td(''); const ss=el('select'); ss.className='kstop'; ss.dataset.date=r.date;
-    [['','未確認'],['yes','停止確認あり'],['no','確認した範囲では停止なし']].forEach(([v,l])=>{ const o=el('option',null,l); o.value=v; ss.appendChild(o); });
+    /* v1.0190：表示は短く（停止あり／停止なし）。意味は title と選択肢の説明 */
+    [['','未確認','まだ確認していない（「停止なし」とは数えません）'],['yes','停止あり','停止を確認した'],['no','停止なし','確認した範囲では停止なし']]
+      .forEach(([v,l,t])=>{ const o=el('option',null,l); o.value=v; o.title=t; ss.appendChild(o); });
+    ss.title='未確認／停止あり（停止を確認した）／停止なし（確認した範囲では停止なし）';
     ss.value=r.note.stop||'';
     ss.onchange=async()=>{ kNoteSet(r.date,{stop:ss.value}); await saveAll(); toast(r.date+'：'+ss.options[ss.selectedIndex].text); };
     sc.appendChild(ss);
@@ -7580,10 +7593,11 @@ function renderKairy(){
   l3.innerHTML='20円 ＝ 商品別 − KW別。CPC・CVR・CPA・ROAS は日ごとの比率の平均ではなく、広告費・クリック・注文・売上の<b>合計から計算</b>します。'
     +'売上・注文は720時間計測で、<span class="tag t-warn">暫定</span>は後から増えます。';
   c3.appendChild(l3);
-  const w3=el('div','tblwrap kwrap'); const t3=el('table','ktbl'); t3.id='kType';
-  const h3=['日付','確定状況'];
-  ['KW','20円'].forEach(k=>['広告費','クリック','注文','広告売上','CPC','CVR','CPA','ROAS'].forEach(x=>h3.push(k+' '+x)));
-  const tr3=el('tr'); h3.forEach(h=>tr3.appendChild(el('th',null,h))); const th3=el('thead'); th3.appendChild(tr3); t3.appendChild(th3);
+  const w3=el('div','tblwrap kwrap'); const t3=el('table','ktbl kdaily'); t3.id='kType';
+  /* v1.0190：見出しは「区分」と「項目」の2行にして横スクロールを出さない */
+  const h3=['日付','確定<br>状況'];
+  ['KW','20円'].forEach(k=>['広告費','クリック','注文','広告売上','CPC','CVR','CPA','ROAS'].forEach(x=>h3.push(k+'<br>'+x)));
+  const tr3=el('tr'); h3.forEach(h=>{ const c=el('th'); c.innerHTML=h; tr3.appendChild(c); }); const th3=el('thead'); th3.appendChild(tr3); t3.appendChild(th3);
   const b3=el('tbody');
   const cells=(tr,o)=>{ const R=kRatios(o);
     [kYen(o.cost),kInt(o.clicks),kInt(o.orders),kYen(o.sales),R.cpc==null?'—':R.cpc.toFixed(1)+'円',kPct(R.cvr),kYen(R.cpa),kPct(R.roas,0)]
