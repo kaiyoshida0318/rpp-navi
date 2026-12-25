@@ -719,13 +719,26 @@ input.dyopfill{animation:dyopfill 2.2s ease-out}
 /* v1.0194：日付が変わる時点で予算が切れていた可能性が高い日（逆算） */
 .c4c .ntchip,.ntleg{flex:0 0 auto;display:inline-block;font-size:9px;font-weight:800;line-height:1.5;padding:0 3px;
   border-radius:5px;background:#fff;color:#1f2d4d;border:1.5px solid #1f2d4d;vertical-align:1px;margin-right:3px}
+/* v1.0197：イレギュラー運用日・検証ノート */
+.irchip,.irleg{flex:0 0 auto;display:inline-block;font-size:9px;font-weight:800;line-height:1.5;padding:0 3px;margin:0 4px 0 3px;
+  border-radius:5px;background:#f3e8ff;color:#6b21a8;border:1.5px solid #8b5cf6;vertical-align:1px}
+.note.irron{background:#faf5ff;border-color:#c4b5fd}
+.irrbox{margin-top:8px;padding:10px 12px;border:1.5px solid #c4b5fd;border-radius:10px;background:#fff}
+.vnlist{width:100%;border-collapse:collapse;font-size:13px}
+.vnlist th,.vnlist td{padding:7px 8px;border-bottom:1px solid var(--line,#e5e7eb);text-align:left;vertical-align:top}
+.vnlist tr[data-id]{cursor:pointer}.vnlist tr[data-id]:hover{background:#f8fafc}.vnlist tr.on{background:#eef4ff}
+.vntag{display:inline-block;font-size:11px;padding:1px 6px;margin:0 4px 2px 0;border-radius:8px;background:#f3e8ff;color:#6b21a8}
+.vncard{margin-top:12px}.vnsec{margin-top:14px}.vnh{margin:14px 0 6px;font-size:14px}
+.vntbl{border-collapse:collapse;font-size:12.5px;margin:4px 0}.vntbl th,.vntbl td{border:1px solid var(--line,#e5e7eb);padding:5px 7px;text-align:left;vertical-align:top}
+.vntbl th{background:#f8fafc}.vnbody p{margin:6px 0;line-height:1.7}.vnul{margin:4px 0 8px 1.2em;line-height:1.7}
+.vnwide{flex:1 1 100%}.vnwide input{width:100%}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="brand">
     <img class="logo" id="btnHome" title="押すと最新の状態に読み込み直して、ダッシュボードに戻ります" src="data:image/png;base64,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" alt="RPP NAVI" width="209" height="72">
-    <span class="ver" id="appVer" title="ビルド 2026-12-23 10:08">v1.0196</span>
+    <span class="ver" id="appVer" title="ビルド 2026-12-25 11:47">v1.0198</span>
   </div>
   <!-- v1.0182：店舗の切り替え。選ぶとその店舗で読み込み直す（店舗ごとに保存場所・設定・共有が別） -->
   <label class="shopsel" title="店舗を切り替えます。店舗ごとにデータ・設定・共有は別々です（切り替えるとページを読み込み直します）">
@@ -758,6 +771,7 @@ input.dyopfill{animation:dyopfill 2.2s ease-out}
   <button data-tab="hist" title="操作後：実際にRMSでやったことを記録する">提案・実行履歴</button>
   <button data-tab="cal4" class="gstart" id="tabCal4" title="ふり返り：結果がどうだったかを俯瞰する">4か月暴走日</button>
   <button data-tab="bt" title="検証：判定ルールの捕捉率と誤警報率">バックテスト</button>
+  <button data-tab="vn" title="検証：イレギュラーな事例の経緯・分析・仮説をためておく（v1.0197）">検証ノート</button>
   <button data-tab="ev" class="gstart" title="前提：セール日程の登録">イベント設定</button>
   <button data-tab="cfg" title="前提：閾値45項目">設定</button>
 </nav>
@@ -796,6 +810,7 @@ input.dyopfill{animation:dyopfill 2.2s ease-out}
   <div id="dyPrevWarn"></div>
   <div id="dyGaps"></div>
   <div id="dyNight"></div>
+  <div id="dyIrreg"></div>
   <div class="note">当日の<b>20円ROAS・CVR・広告売上は楽天側で取得できません</b>。ここで使うのは当月暫定クリック数・当月暫定ご利用金額（いずれも当日分）・本日の予算枠（継続月予算−前日までの利用金額）・予算上限到達の有無だけです。平均CPCは実績額÷クリック数で自動算出します。<b>平均CPCが20円未満であること自体は正常です</b>（全体20円は上限20円）。</div>
   <!-- v1.0193：後から予算を足したときの入力。②④に入れる数字をツールが計算して入れる -->
   <div class="dyopbar" id="dyOpBar">
@@ -988,7 +1003,7 @@ input.dyopfill{animation:dyopfill 2.2s ease-out}
       <span id="c4SpendLeg">計実績額：<span style="color:var(--warn);font-weight:700">7万超は橙</span>・<span style="color:var(--bad);font-weight:700">10万超は赤</span></span>
       <span>比率：<span style="color:var(--bad);font-weight:700">上位10%は赤</span>・<span style="color:var(--alert);font-weight:700">上位20%は橙</span></span>
       <span><span class="rnchip"></span>＝暴走日（20円ROAS が基準値以下）。マスを赤い枠で囲みます</span>
-      <span id="c4StopLeg"><span class="stleg">停</span>＝予算切れで配信が止まった時間帯がある日　<span class="ntleg">0時</span>＝日付が変わる時点で予算が切れていた可能性が高い日（逆算）</span>
+      <span id="c4StopLeg"><span class="stleg">停</span>＝予算切れで配信が止まった時間帯がある日　<span class="ntleg">0時</span>＝日付が変わる時点で予算が切れていた可能性が高い日（逆算）　<span class="irleg">イレ</span>＝イレギュラー運用日（自分で付けた印）</span>
     </div>
     <div id="c4Leg"></div>
   </div>
@@ -1098,6 +1113,14 @@ input.dyopfill{animation:dyopfill 2.2s ease-out}
 </section>
 
 <!-- ==================== レポート追加（v1.0180：旧「データ取込」） ==================== -->
+<section class="page" id="p-vn">
+  <div class="card">
+    <div class="hd" style="font-weight:700;font-size:16px">検証ノート</div>
+    <div class="small muted" style="margin:4px 0 12px">0:00 の自動追加の失敗・長時間の停止・予算の前倒しなど、イレギュラーな事例の経緯・分析・仮説をためておく場所です。
+      対象日の実績と予算操作の記録はツールの記録から自動で添えます（売上は 720時間計測が進むと新しい値になります）。GitHub で共有され、1件ずつ（.md）・すべて（zip）でダウンロードできます。判定・提案には使いません。</div>
+    <div id="vnBody"></div>
+  </div>
+</section>
 <section class="page" id="p-load">
   <div class="card">
     <h3>レポート追加</h3>
@@ -1679,6 +1702,8 @@ const CFG_DEF={
   capFive:    {v:90000, g:'cap', n:'5の倍数の推奨上限(円)', d:''},
   capSale:    {v:90000, g:'cap', n:'セールのみの推奨上限(円)', d:''},
   capSaleFive:{v:120000,g:'cap', n:'セール＋5の倍数の推奨上限(円)', d:''},
+  capSS:      {v:100000,g:'cap', n:'スーパーSALE中のセールのみの推奨上限(円)　0＝セールのみと同じ',
+               d:'スーパーSALE（イベント設定の種別「スーパーSALE」）の期間中で、5の倍数でも最終日でもない日だけに使います。お買い物マラソン・大感謝祭などのセール日は「セールのみ」の上限のままです。0 にすると「セールのみ」と同じになります。v1.0198 で追加（2025-05〜2026-11 の実績で、スーパーSALE中のセール日は上限いっぱいでも ROAS 500% 前後だったため）。'},
   capSaleLast:{v:70000, g:'cap', n:'セール最終日の推奨上限(円)', d:'最終日は午前中に終わることが多いため、他条件より<b>優先</b>して適用します。'},
   /* v1.0173：ワンダフルデー（毎月1日）。初期値は通常日と同じ。上げても増えた分は主に20円の安いクリックに流れるため */
   capWonder:  {v:70000, g:'cap', n:'ワンダフルデー（毎月1日）の推奨上限(円)', d:'毎月1日。セール期間と重なる日はセールの区分を優先します。初期値は通常日と同じです。'},
@@ -1838,7 +1863,11 @@ const DB={
                   //              doneKind,doneAdd,doneBudget,doneTime,memo}]
   hourly:null,
   alloc:null,
-  holidays:{}     // 'YYYY-MM-DD' -> '予定休' 等（予定された未観測）
+  holidays:{},    // 'YYYY-MM-DD' -> '予定休' 等（予定された未観測）
+  /* v1.0197：イレギュラー運用日の印と検証ノート（p10_vnote.js）。表示と記録だけで、判定・学習には使わない */
+  irreg:{},       // 'YYYY-MM-DD' -> {on, reasons:[key], memo, at}
+  vnotes:[],      // [{id, title, dates, tags, status, summary, body, recheck, created, updated}]
+  vnSeed:{}       // 最初から入れたノートの id -> 入れた日時（消したあと戻さないため）
 };
 let ATTR='720';
 /* v1.0182：KAIRY（観測型）だけが持つ記録。広告実績（DB.days）とは別の場所に置くので、
@@ -1875,6 +1904,7 @@ function normMidnightAdd(){
   CFG.midnightAdd=std;
   return {key:'0:00 自動追加予約額・通常', was, now:std};
 }
+let VN_SEEDED_AT_LOAD=false;
 async function loadAll(){
   const c=await Store.get('cfg'); if(c) Object.keys(CFG).forEach(k=>{ if(c[k]!==undefined) CFG[k]=c[k]; });
   MIGRATED=normMidnightAdd();
@@ -1891,6 +1921,8 @@ async function loadAll(){
   if(!Object.keys(DB.cpcDates).length)
     Object.keys(DB.cpcSet||{}).forEach(c=>{ const o=DB.cpcSet[c];
       if(o&&o.date) DB.cpcDates[o.date]=(DB.cpcDates[o.date]||0)+1; });
+  /* v1.0197：最初の検証ノート（2026-12-22 の事例）を一度だけ入れる */
+  if(typeof vnSeed==='function' && vnSeed()){ try{ await Store.set('db',DB); }catch(e){} VN_SEEDED_AT_LOAD=true; }
 }
 /* ホーム画面に追加したときの見え方（v1.0096）。
    外部ファイルを増やさないため、マニフェストは data URI として実行時に組み立てる。
@@ -2875,6 +2907,8 @@ function dayType(date){
 function typeMatch(t, want){ return want==='normal' ? (t==='normal'||t==='wonder') : t===want; }
 /** 本日の推奨上限（絶対上限ではない） */
 function dayCap(date){
+  /* v1.0198：スーパーSALE 中の「セールのみ」の日だけ、専用の上限（capSS。0 なら使わない） */
+  if(dayType(date)==='sale' && +CFG.capSS>0){ const e=eventOf(date); if(e && e.type==='supersale') return +CFG.capSS; }
   return +({normal:CFG.capNormal, five:CFG.capFive, sale:CFG.capSale,
             saleFive:CFG.capSaleFive, saleLast:CFG.capSaleLast,
             wonder:(CFG.capWonder!=null&&CFG.capWonder!==''?CFG.capWonder:CFG.capNormal)}[dayType(date)]);
@@ -5924,6 +5958,7 @@ function cappedSuspect(i){
 function dyConfirm(){
   dySuggest();
   try{ renderNight(); }catch(e){}   // v1.0194：前夜0:00の残り（表示だけ）
+  try{ renderIrrDay(); }catch(e){}  // v1.0197：イレギュラー運用日
   const host=$('#dyConfirm'); if(!host) return;
   host.innerHTML='';
   const i=dayInput(), s=slotByKey(i.slot), d=i.date;
@@ -6649,7 +6684,7 @@ function renderCal4(){
     +'　／　<span class="stleg">停</span>'+(IS_KAIRY?'広告停止の確認ありの日':'予算切れで止まった日')+'：<b>'+totStop+'日</b>';
 
   const G=$('#c4Grid'); G.innerHTML='';
-  let NCUT=0;
+  let NCUT=0, NIRR=0;
   months.forEach(ym=>{
     const mo=M[ym];
     const box=el('div','mbox');
@@ -6710,8 +6745,11 @@ function renderCal4(){
       const NE=IS_KAIRY?null:nightEnd(ds);
       const ncut=!!(NE && NE.cum!=null && NE.level==='cut');
       if(ncut) NCUT++;
-      if(stop || ncut || mode!=='none'){
+      const IRV=IS_KAIRY?null:irrOf(ds);   // v1.0197
+      if(IRV) NIRR++;
+      if(stop || ncut || IRV || mode!=='none'){
         const btm=el('div','btm');
+        if(IRV){ const ic=el('span','irchip','イレ'); ic.title='イレギュラー運用日：'+irrLabel(IRV)+(IRV.memo?'\n'+IRV.memo:''); btm.appendChild(ic); }
         if(ncut){ const nc=el('span','ntchip','0時');
           nc.title='日付が変わる時点で予算が切れていた可能性が高い日です（逆算）\n0:00 の残り '+yen(NE.remain)
             +(NE.rate>0?'／夜の1時間分 約'+yen(Math.round(NE.rate)):'')+'\n表示だけで、判定・停止日の数には入れていません';
@@ -6744,7 +6782,8 @@ function renderCal4(){
     });
     box.appendChild(g); G.appendChild(box);
   });
-  if(!IS_KAIRY) $('#c4Run').innerHTML+='　／　<span class="ntleg">0時</span>日付が変わる時点で予算切れ（推定）：<b>'+NCUT+'日</b>';
+  if(!IS_KAIRY) $('#c4Run').innerHTML+='　／　<span class="ntleg">0時</span>日付が変わる時点で予算切れ（推定）：<b>'+NCUT+'日</b>'
+    +'　／　<span class="irleg">イレ</span>イレギュラー運用日：<b>'+NIRR+'日</b>';   // v1.0197
   renderC4List(MD);
   if(C4SEL) renderC4Detail(C4SEL);
 }
@@ -6818,6 +6857,8 @@ function renderC4Detail(ds){
   /* v1.0194：日付が変わる時点の残り（表示だけ） */
   { const NE=IS_KAIRY?null:nightEnd(ds);
     if(NE){ const nb=el('div','reason'); nb.style.marginTop='8px'; nb.innerHTML=nightText(NE); host.appendChild(nb); } }
+  /* v1.0197：イレギュラー運用日の印と検証ノート */
+  if(!IS_KAIRY && typeof irrPanel==='function') irrPanel(ds, host, ()=>{ renderCal4(); }, {margin:'8px 0 0'});
 
   const obs=DB.obs.filter(o=>o.date===ds).sort((a,b)=>a.ts-b.ts);
   if(obs.length){
@@ -7224,6 +7265,7 @@ function syncApply(state){
   });
   if(IS_KAIRY && state.kdb) Object.keys(KDB).forEach(k=>{ if(state.kdb[k]!==undefined) KDB[k]=state.kdb[k]; });   // v1.0185
   if(typeof kEvMark==='function') kEvMark();   // v1.0185：セール日程の現在値を覚える（変わったら相手の店舗へ伝える）
+  if(typeof vnSeed==='function' && vnSeed()) SYNC._seeded=true;   // v1.0197：共有に最初の検証ノートが無ければ足して、あとで保存する
 }
 
 /* ---------- 3方向マージ ---------- */
@@ -7257,12 +7299,13 @@ function mergeArr(base, local, remote, f){
 function syncMerge(base, local, remote){
   base=base||{db:{},cfg:{}}; const bd=base.db||{}, ld=local.db||{}, rd=remote.db||{};
   const db={};
-  ['days','dayHist','names','cpcSet','cpcDates','tags','notes','alloc','holidays'].forEach(k=>{   // v1.0179：dayHist
+  ['days','dayHist','names','cpcSet','cpcDates','tags','notes','alloc','holidays','irreg','vnSeed'].forEach(k=>{   // v1.0179：dayHist／v1.0197：irreg・vnSeed
     db[k]=merge3(bd[k], ld[k], rd[k]);
   });
   ['obs','props','events'].forEach(k=>{
     db[k]=mergeArr(bd[k], ld[k], rd[k], SYNC_KEY[k]);
   });
+  db.vnotes=mergeArr(bd.vnotes, ld.vnotes, rd.vnotes, x=>x.id);   // v1.0197：検証ノートは1件ずつ id で突き合わせる
   db.hourly = JSON.stringify(ld.hourly)===JSON.stringify(bd.hourly) ? rd.hourly : ld.hourly;
   const cfg = JSON.stringify(local.cfg)===JSON.stringify(base.cfg) ? remote.cfg : local.cfg;
   const out={v:4, shop:SHOP, app:syncAppVer(), savedAt:new Date().toISOString(), by:syncWho(), cfg, db};
@@ -7410,6 +7453,7 @@ async function syncPull(silent){
     await Store.set('cfg',CFG); await Store.set('db',DB);
     if(IS_KAIRY && typeof kEvPullRemote==='function') await kEvPullRemote();   // v1.0185：セール日程はゆかい屋の共有から
     rebuild(); renderAll();
+    if(SYNC._seeded){ SYNC._seeded=false; await Store.set('db',DB); syncTouch(); }   // v1.0197
     if(!silent) toast('共有データを読み込みました（'+(remote.by||'不明')+' '+fmtStamp(remote.savedAt)+'）');
   }catch(e){
     SYNC.err=e.message; if(!silent) alert('読み込めませんでした\n\n'+e.message);
@@ -8024,7 +8068,7 @@ function applyShopUI(){
   if(!IS_KAIRY){ if(kt) kt.style.display='none'; return; }
   /* KAIRY：ゆかい屋専用の画面（当日チェック・提案・4か月暴走日・バックテスト・ダッシュボード）を出さない */
   /* v1.0186：4か月暴走日（cal4）は KAIRY でも出す */
-  ['dash','day','hist','bt'].forEach(t=>{ const b=$('#tabs button[data-tab="'+t+'"]'); if(b) b.style.display='none';
+  ['dash','day','hist','bt','vn'].forEach(t=>{ const b=$('#tabs button[data-tab="'+t+'"]'); if(b) b.style.display='none';
     const p=$('#p-'+t); if(p) p.classList.remove('on'); });
   if(kt){ kt.style.display=''; }
   $$('#tabs button').forEach(x=>x.classList.toggle('on',x===kt));
@@ -8353,6 +8397,430 @@ function kPrevBox(){
   box.appendChild(b);
   return box;
 }
+
+/* =========================================================================
+   v1.0197：イレギュラー運用日と検証ノート（ゆかい屋だけ・表示と記録だけ）
+   -------------------------------------------------------------------------
+   ■ イレギュラー運用日（DB.irreg  'YYYY-MM-DD' -> {on, reasons:[key], memo, at}）
+     0:00 の自動追加の失敗・予算の前倒し・長時間の停止など、通常と違う運用をした日の印。
+     当日チェックと4か月暴走日の日の詳細でオン／オフする。ツールは「かもしれない」日を知らせるだけで、
+     自動ではオンにしない。カレンダー・提案実行履歴・分析用データの書き出しに印が出る。
+   ■ 検証ノート（DB.vnotes  [{id, title, dates, tags, status, summary, body, recheck, created, updated}]）
+     イレギュラーな事例の経緯・分析・仮説をツールの中にためていく。
+     対象日の実績（広告費・20円CPC/ROAS・18:30以降の割合・停止・予算操作）はツールの記録から
+     その場で集計して添える（720時間計測が進めば自動で新しい値になる）。
+     1件ずつ .md で、全件を zip（index.csv・各ノート.md・notes.json）でダウンロードできる。
+   どちらも GitHub で共有する（syncMerge にも追加）。
+   判定・しきい値・Business Cap・CPCソフト警戒・KW保護つなぎ・バックテスト・提案額の学習には一切使わない
+   （イレギュラー日も今までどおり計算に入る。外すかどうかは別途承認）。
+   ========================================================================= */
+const IRR_REASONS=[
+  {k:'midfail',  t:'0:00 の自動追加が失敗'},
+  {k:'advance',  t:'予算の前倒し追加'},
+  {k:'longstop', t:'長時間の停止'},
+  {k:'other',    t:'その他'}];
+const VN_STATUS=['検証中','仮説','結論','見送り'];
+function irrReasonText(k){ const r=IRR_REASONS.find(x=>x.k===k); return r?r.t:k; }
+function irrOf(d){ if(IS_KAIRY) return null; const v=(DB.irreg||{})[d]; return v&&v.on?v:null; }
+function irrLabel(v){ return v?(v.reasons||[]).map(irrReasonText).join('・'):''; }
+async function irrSave(d, v){
+  DB.irreg=DB.irreg||{};
+  if(!v || !v.on) delete DB.irreg[d];
+  else DB.irreg[d]={on:true, reasons:(v.reasons||[]).slice(), memo:String(v.memo||'').trim(), at:new Date().toISOString()};
+  await saveAll(); irrRedraw();
+}
+/** 印が変わったら、印を出している画面を描き直す（判定の計算はしない） */
+function irrRedraw(){
+  ['renderCal4','renderHist','renderVn'].forEach(fn=>{ try{ if(typeof window[fn]==='function') window[fn](); }catch(e){} });
+}
+const irrHM=t=>{ const m=String(t||'').match(/^(\d{1,2}):(\d{2})/); return m?(+m[1])*60+(+m[2]):null; };
+/** ツールが「イレギュラー運用日かもしれない」と見る理由。自動ではオンにしない */
+function irrSuggest(d){
+  if(IS_KAIRY) return [];
+  const out=[], y=addDays(d,-1);
+  const obs=DB.obs.filter(o=>o.date===d && !o.missing && !isAnalysisSlot(o.slot)).sort((a,b)=>a.hour-b.hour);
+  const o930=obs.find(o=>o.slot==='s0930');
+  const y1830=DB.obs.find(o=>o.date===y && o.slot==='s1830' && !o.missing);
+  /* 0:00 の自動追加の失敗：翌朝の額が前夜のまま、または予約したのに 0:00 から止まっていた */
+  let mf=false;
+  try{ const N=nightEnd(y); if(N && N.next && N.next.diff===-NIGHT_ADD) mf=true; }catch(e){}
+  if(!mf && o930 && o930.capped && (o930.stopFrom==='00:00'||o930.stopFrom==='0:00') && y1830 && y1830.midDone && y1830.midAdd>0) mf=true;
+  if(mf) out.push({k:'midfail', why:'前日 18:30 に 0:00 の自動追加を予約していたのに、今朝は追加されていなかったようです'});
+  /* 長時間の停止：止まっていた時間帯が 3時間以上 */
+  for(const o of obs){
+    if(!(o.capped || o.stopFrom)) continue;
+    const a=irrHM(o.stopFrom), b=irrHM(o.stopTo)!=null?irrHM(o.stopTo):irrHM(o.time);
+    if(a!=null && b!=null && b-a>=180){ out.push({k:'longstop', why:(o.slotLabel||'')+' で '+o.stopFrom+'〜'+(o.stopTo||o.time)+' の停止を記録しています'}); break; }
+  }
+  /* 予算の前倒し：0:00 予約なしで、18:30 に提案より ¥20,000 以上多く足した */
+  const p=DB.props.filter(x=>x.date===d && x.slot==='s1830' && x.doneKind).sort((a,b)=>b.ts-a.ts)[0];
+  const o18=obs.find(o=>o.slot==='s1830');
+  if(p && o18 && !(o18.midDone && o18.midAdd>0) && (p.doneAdd||0)-(p.addYen||0)>=NIGHT_ADD)
+    out.push({k:'advance', why:'18:30 に提案（'+yen(p.addYen||0)+'）より '+yen((p.doneAdd||0)-(p.addYen||0))+' 多く足し、0:00 予約はありません'});
+  return out;
+}
+/** 印の編集フォーム（当日チェック・カレンダーの日の詳細で共用） */
+function irrEditor(d, onDone){
+  const cur=(DB.irreg||{})[d]||{on:false,reasons:[],memo:''};
+  const sug=irrSuggest(d);
+  const w=el('div','irrbox');
+  const t=el('div'); t.innerHTML='<b>'+d.slice(5).replace('-','/')+' をイレギュラー運用日にする</b>　<span class="small muted">理由（複数可）</span>';
+  w.appendChild(t);
+  const rs=el('div','row'); rs.style.gap='12px'; rs.style.margin='6px 0';
+  const picked=new Set(cur.on?cur.reasons:sug.map(s=>s.k));
+  IRR_REASONS.forEach(r=>{ const l=el('label','pill'); const c=el('input'); c.type='checkbox'; c.value=r.k; c.checked=picked.has(r.k);
+    l.appendChild(c); l.appendChild(document.createTextNode(' '+r.t)); rs.appendChild(l); });
+  w.appendChild(rs);
+  const m=el('input'); m.type='text'; m.placeholder='メモ（例：0:00 の追加が実行されず 0:00〜10:00 停止。10:00 に手動で +20,000）';
+  m.value=cur.memo||''; m.style.width='100%'; m.className='irrmemo'; w.appendChild(m);
+  const bt=el('div','row'); bt.style.marginTop='8px';
+  const ok=el('button','btn sm','保存'), off=el('button','btn ghost sm',cur.on?'印を外す':'やめる');
+  ok.onclick=async()=>{ const rk=[...rs.querySelectorAll('input:checked')].map(x=>x.value);
+    if(!rk.length){ alert('理由を1つ以上選んでください。'); return; }
+    await irrSave(d,{on:true, reasons:rk, memo:m.value}); toast(d+' をイレギュラー運用日にしました'); onDone&&onDone(); };
+  off.onclick=async()=>{ if(cur.on){ if(!confirm(d+' のイレギュラー運用日の印を外しますか？')) return; await irrSave(d,null); toast('印を外しました'); } onDone&&onDone(); };
+  bt.appendChild(ok); bt.appendChild(off); w.appendChild(bt);
+  return w;
+}
+/** 印の状態の表示（1行）＋編集・ノートへの導線 */
+function irrPanel(d, host, rerender, opts){
+  opts=opts||{};
+  const v=irrOf(d), sug=v?[]:irrSuggest(d);
+  const box=el('div','note '+(v?'irron':(sug.length?'':'blue')));
+  box.style.margin=opts.margin||'10px 0 0';
+  if(v){
+    box.innerHTML='<span class="irchip">イレ</span><b>イレギュラー運用日</b>：'+irrLabel(v)+(v.memo?'<br><span class="small">'+escHtml(v.memo)+'</span>':'');
+  } else if(sug.length){
+    box.innerHTML='<b>この日はイレギュラー運用日かもしれません</b>（'+sug.map(s=>irrReasonText(s.k)).join('・')+'）<br>'
+      +'<span class="small">'+sug.map(s=>escHtml(s.why)).join('<br>')+'</span>'
+      +'<br><span class="small muted">印を付けると、カレンダー・提案実行履歴・分析用データで通常の日と分けて見られます。判定や提案は変わりません。</span>';
+  } else {
+    box.innerHTML='<span class="small muted">通常と違う運用をした日（0:00 の追加の失敗・前倒し・長時間の停止など）は、イレギュラー運用日の印を付けておけます。</span>';
+  }
+  const row=el('div','row'); row.style.marginTop='6px'; row.style.gap='8px';
+  const ed=el('button','btn '+(v||sug.length?'':'ghost ')+'sm', v?'印を編集':(sug.length?'イレギュラー運用日にする':'印を付ける'));
+  const notes=vnByDate(d);
+  const nb=el('button','btn ghost sm', notes.length?'検証ノート（'+notes.length+'件）を開く':'検証ノートを書く');
+  nb.onclick=()=>{ if(notes.length) vnGoto(notes[0].id); else vnGoto(null,{dates:[d], tags:(v?v.reasons:sug.map(s=>s.k))}); };
+  row.appendChild(ed); if(v||notes.length) row.appendChild(nb);
+  box.appendChild(row);
+  const edHost=el('div'); box.appendChild(edHost);
+  ed.onclick=()=>{ edHost.innerHTML=''; edHost.appendChild(irrEditor(d, rerender)); };
+  host.appendChild(box);
+}
+/** 当日チェックの上 */
+function renderIrrDay(){
+  const host=$('#dyIrreg'); if(!host) return; host.innerHTML='';
+  if(IS_KAIRY) return;
+  irrPanel(dyDate(), host, renderIrrDay);
+}
+function escHtml(s){ return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+/* ---------- 検証ノート ---------- */
+function vnList(){ return (DB.vnotes||[]).slice().sort((a,b)=>{ const x=(b.dates||[])[0]||'', y=(a.dates||[])[0]||''; return x===y?String(b.updated).localeCompare(String(a.updated)):x.localeCompare(y); }); }
+function vnByDate(d){ return vnList().filter(n=>(n.dates||[]).indexOf(d)>=0); }
+function vnNewId(){ return 'vn_'+Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
+function vnTagText(k){ return IRR_REASONS.some(r=>r.k===k)?irrReasonText(k):k; }
+/** 対象日の実績（その場で集計。売上は確定状況つき） */
+function vnTotalCost(D){ return D.reported&&D.reported.cost!=null?D.reported.cost:D.alla; }
+function vnLateShare(d){
+  const D=AGG.day[d]; if(!D) return null;
+  const o=DB.obs.find(x=>x.date===d && x.slot==='s1830' && !x.missing && x.cost!=null);
+  const tot=vnTotalCost(D);
+  return o&&tot>0 ? (tot-o.cost)/tot*100 : null;
+}
+function vnLateBase(d){
+  const t=dtLabel(dayType(d)), v=[];
+  AGG.dates.forEach(x=>{
+    if(x===d || irrOf(x)) return;
+    if(Math.abs(parseDate(x)-parseDate(d))>45*864e5) return;
+    if(dtLabel(dayType(x))!==t) return;
+    const s=vnLateShare(x); if(s!=null&&isFinite(s)) v.push(s); });
+  return v.length?{med:median(v), n:v.length, label:t}:null;
+}
+function vnMetrics(d){
+  const D=AGG.day[d]; if(!D) return null;
+  const H=(DB.dayHist||{})[d]||{};
+  const obs=DB.obs.filter(o=>o.date===d && !o.missing && !isAnalysisSlot(o.slot)).sort((a,b)=>a.hour-b.hour);
+  const stops=obs.filter(o=>o.capped||o.stopFrom||o.stopTo).map(o=>(o.stopFrom||'?')+'〜'+(o.stopTo||'?')+'（'+(o.slotLabel||'')+'）');
+  const ev=eventOf(d);
+  return {d, dtype:dtLabel(dayType(d)), ev:ev?(EVNAME[ev.type]||ev.type):'', status:H.status||'',
+    cost:vnTotalCost(D), c20a:D.c20a, c20c:D.c20c, cpc20:D.cpc20, cvr20:D.cvr20, roas20:D.roas20,
+    kwa:D.kwa, roasKw:D.roasKw, roasAll:D.roasAll, late:vnLateShare(d), base:vnLateBase(d), stops, irr:irrOf(d)};
+}
+const vnP=(v,dg)=>isFinite(v)&&v!=null?(+v).toFixed(dg==null?0:dg)+'%':'—';
+const vnY=v=>isFinite(v)&&v!=null?'¥'+Math.round(v).toLocaleString('ja-JP'):'—';
+function vnMetricRows(n){
+  return (n.dates||[]).map(d=>{ const m=vnMetrics(d);
+    if(!m) return [d,'—','—','—','—','—','—','—','—','—','—','—','—'];
+    return [d+'（'+DOWJ[dow(d)]+'）', m.dtype+(m.ev?'・'+m.ev:''), m.status||'—', vnY(m.cost), vnY(m.c20a),
+      isFinite(m.cpc20)?m.cpc20.toFixed(2)+'円':'—', vnP(m.cvr20,2), vnP(m.roas20), vnP(m.roasKw), vnP(m.roasAll),
+      m.late!=null?vnP(m.late,1):'—', m.base?vnP(m.base.med,1)+'（'+m.base.n+'日）':'—', m.stops.join('、')||'なし']; });
+}
+const VN_MHEAD=['対象日','日タイプ','売上の確定','広告費（全体）','20円広告費','20円CPC','20円CVR','20円ROAS','KW ROAS','全体ROAS','18:30以降の割合','同条件の中央値（前後45日）','停止'];
+function vnOpsRows(n){
+  const rows=[];
+  (n.dates||[]).forEach(d=>{
+    DB.obs.filter(o=>o.date===d && !o.missing).sort((a,b)=>a.hour-b.hour).forEach(o=>{
+      const p=DB.props.filter(x=>x.date===d && x.slot===o.slot).sort((a,b)=>b.ts-a.ts)[0];
+      rows.push([d.slice(5).replace('-','/'), o.slotLabel||'', o.time||'', o.cost!=null?vnY(o.cost):'—',
+        o.monthBudget?vnY(o.monthBudget):'—', p&&p.addYen!=null?vnY(p.addYen):'—',
+        o.addActual!=null&&o.addActual!==''?vnY(o.addActual):'—', o.actTime||'',
+        o.midAdd>0?vnY(o.midAdd)+(o.midDone?'（登録済み）':'（未登録）'):'', o.memo||'']); }); });
+  return rows;
+}
+const VN_OHEAD=['日','枠','確認時刻','当日分','継続月予算','提案','実際の増減','操作時刻','0:00予約','メモ'];
+/** ノート1件 → Markdown */
+function vnMarkdown(n){
+  const mdRow=a=>'| '+a.map(x=>String(x==null?'':x).replace(/\|/g,'／').replace(/\n/g,' ')).join(' | ')+' |';
+  const tbl=(h,rows)=>rows.length?[mdRow(h), mdRow(h.map(()=>'---')), ...rows.map(mdRow)].join('\n'):'（記録なし）';
+  return '# '+n.title+'\n\n'
+    +'- 対象日：'+(n.dates||[]).join('、')+'\n'
+    +'- 理由・タグ：'+((n.tags||[]).map(vnTagText).join('、')||'—')+'\n'
+    +'- 状態：'+(n.status||'—')+(n.recheck?'　／　再確認日：'+n.recheck:'')+'\n'
+    +'- 作成：'+String(n.created||'').slice(0,10)+'　／　更新：'+String(n.updated||'').slice(0,16).replace('T',' ')+'\n'
+    +(n.summary?'- 要約：'+n.summary+'\n':'')
+    +'\n## 対象日の実績（RPP NAVI の記録から自動集計・'+new Date().toLocaleString('ja-JP')+' 時点・'+ATTR+'時間計測）\n\n'
+    +tbl(VN_MHEAD, vnMetricRows(n))+'\n\n'
+    +'売上の確定が「確定」でない日の売上・ROAS は暫定値です。「同条件の中央値」は前後45日の同じ日タイプの日（イレギュラー運用日を除く）の 18:30 以降の割合です。\n\n'
+    +'## 予算操作の記録（当日チェック）\n\n'+tbl(VN_OHEAD, vnOpsRows(n))+'\n\n'
+    +'## 本文\n\n'+(n.body||'')+'\n';
+}
+function vnFileName(n){ return ((n.dates||[])[0]||'nodate').replace(/-/g,'')+'_'+String(n.title||'note').replace(/[\\/:*?"<>|\s]+/g,'_').slice(0,40)+'.md'; }
+function vnDownloadOne(n){
+  const blob=new Blob(['\ufeff'+vnMarkdown(n)],{type:'text/markdown'});
+  const a=el('a'); a.href=URL.createObjectURL(blob); a.download='rpp_navi_検証ノート_'+vnFileName(n); a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+}
+function vnIndexCsv(list){
+  return toCSV(['id','タイトル','対象日','理由・タグ','状態','再確認日','要約','作成','更新','ファイル'],
+    list.map(n=>[n.id,n.title,(n.dates||[]).join(' '),(n.tags||[]).map(vnTagText).join(' '),n.status||'',n.recheck||'',n.summary||'',
+      String(n.created||'').slice(0,10),String(n.updated||'').slice(0,16).replace('T',' '),vnFileName(n)]));
+}
+async function vnDownloadAll(){
+  const list=vnList();
+  if(!list.length){ alert('検証ノートはまだありません。'); return; }
+  const irr=Object.keys(DB.irreg||{}).sort().map(d=>{ const v=DB.irreg[d]; return [d,irrLabel(v),v.memo||'',v.at||'']; });
+  const files=[
+    {name:'README.txt', text:'RPP NAVI 検証ノート\n==================\n書き出し日時： '+new Date().toLocaleString('ja-JP')+'\nツール版　　： '+(($('#appVer')||{textContent:''}).textContent)+'\n\n'
+      +'index.csv            ノートの一覧（1行1件）\n'
+      +'notes/*.md           ノート本文。先頭に対象日の実績と予算操作の記録（書き出し時点の自動集計）\n'
+      +'notes.json           ノートの元データ（機械処理用）\n'
+      +'irregular_days.csv   イレギュラー運用日の印（日付・理由・メモ）\n\n'
+      +'売上・ROAS は 720時間計測が終わるまで暫定値です。再確認日を過ぎたノートは書き出し直すと確定値になります。\n'},
+    {name:'index.csv', text:vnIndexCsv(list)},
+    ...list.map(n=>({name:'notes/'+vnFileName(n), text:vnMarkdown(n)})),
+    {name:'notes.json', text:JSON.stringify({exportedAt:new Date().toISOString(), notes:list, irregular:DB.irreg||{}},null,1)},
+    {name:'irregular_days.csv', text:toCSV(['日付','理由','メモ','記録日時'],irr)}];
+  const blob=await makeZip(files);
+  const a=el('a'); a.href=URL.createObjectURL(blob);
+  a.download='rpp_navi_検証ノート_'+todayJst().replace(/-/g,'')+'.zip'; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  toast('検証ノートを書き出しました（'+list.length+'件）');
+}
+/** 本文の Markdown を画面用に（見出し・箇条書き・番号・表・太字だけ。HTML はすべて無効化） */
+function vnRender(md){
+  const L=String(md||'').replace(/\r/g,'').split('\n'); let h='', i=0;
+  const inl=s=>escHtml(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+  while(i<L.length){
+    const s=L[i];
+    if(/^\s*$/.test(s)){ i++; continue; }
+    let m;
+    if((m=s.match(/^(#{1,4})\s+(.*)$/))){ const lv=Math.min(4,m[1].length+2); h+='<h'+lv+' class="vnh">'+inl(m[2])+'</h'+lv+'>'; i++; continue; }
+    if(/^\s*\|/.test(s)){
+      const rows=[]; while(i<L.length && /^\s*\|/.test(L[i])){ rows.push(L[i]); i++; }
+      const cells=r=>r.trim().replace(/^\||\|$/g,'').split('|').map(c=>c.trim());
+      const body=rows.filter(r=>!/^\s*\|[\s:|-]+\|\s*$/.test(r));
+      h+='<div class="tblwrap"><table class="vntbl">'+body.map((r,k)=>'<tr>'+cells(r).map(c=>k===0?'<th>'+inl(c)+'</th>':'<td>'+inl(c)+'</td>').join('')+'</tr>').join('')+'</table></div>';
+      continue; }
+    if(/^\s*[-・]\s+/.test(s)){ h+='<ul class="vnul">'; while(i<L.length && /^\s*[-・]\s+/.test(L[i])){ h+='<li>'+inl(L[i].replace(/^\s*[-・]\s+/,''))+'</li>'; i++; } h+='</ul>'; continue; }
+    if(/^\s*\d+\.\s+/.test(s)){ h+='<ol class="vnul">'; while(i<L.length && /^\s*\d+\.\s+/.test(L[i])){ h+='<li>'+inl(L[i].replace(/^\s*\d+\.\s+/,''))+'</li>'; i++; } h+='</ol>'; continue; }
+    const p=[]; while(i<L.length && !/^\s*$/.test(L[i]) && !/^(#{1,4})\s|^\s*\||^\s*[-・]\s+|^\s*\d+\.\s+/.test(L[i])){ p.push(inl(L[i])); i++; }
+    h+='<p>'+p.join('<br>')+'</p>';
+  }
+  return h;
+}
+let VN_SEL=null, VN_EDIT=null;
+/** ほかの画面から検証ノートを開く（id=null なら新規。preset で対象日・タグを入れる） */
+function vnGoto(id, preset){
+  const b=$('#tabs button[data-tab="vn"]'); if(b) b.click();
+  if(id){ VN_SEL=id; VN_EDIT=null; } else { VN_SEL=null; VN_EDIT={preset:preset||{}}; }
+  renderVn();
+}
+const VN_TEMPLATE='## 経緯\n\n| 時刻 | 操作・出来事 | 継続月予算 |\n| --- | --- | --- |\n|  |  |  |\n\n## 分析\n\n- \n\n## 考えられる仮説\n\n- \n\n## 言えないこと\n\n- \n\n## 今後の対応\n\n- \n';
+function renderVn(){
+  const host=$('#vnBody'); if(!host) return; host.innerHTML='';
+  if(IS_KAIRY){ host.appendChild(el('div','small muted','検証ノートはゆかい屋だけで使います。')); return; }
+  const list=vnList();
+  /* 上：操作 */
+  const top=el('div','row'); top.style.gap='8px'; top.style.marginBottom='10px';
+  const nw=el('button','btn sm','＋ 新しいノート'); nw.onclick=()=>{ VN_SEL=null; VN_EDIT={preset:{}}; renderVn(); };
+  const all=el('button','btn ghost sm','すべてダウンロード（zip）'); all.id='vnDlAll'; all.onclick=vnDownloadAll;
+  const q=el('input'); q.type='search'; q.placeholder='タイトル・本文・日付で探す'; q.value=renderVn._q||''; q.style.minWidth='220px';
+  q.oninput=()=>{ renderVn._q=q.value; drawList(); };
+  const tg=el('select'); [['','すべての理由'],...IRR_REASONS.map(r=>[r.k,r.t])].forEach(([v,t])=>{ const o=el('option',null,t); o.value=v; tg.appendChild(o); });
+  tg.value=renderVn._t||''; tg.onchange=()=>{ renderVn._t=tg.value; drawList(); };
+  top.appendChild(nw); top.appendChild(all); top.appendChild(q); top.appendChild(tg);
+  host.appendChild(top);
+  /* 期限の来た再確認 */
+  const due=list.filter(n=>n.recheck && n.recheck<=todayJst() && n.status!=='結論' && n.status!=='見送り');
+  if(due.length){ const d=el('div','note'); d.style.margin='0 0 10px';
+    d.innerHTML='<b>再確認日を過ぎたノートが '+due.length+'件あります</b>：'+due.map(n=>escHtml(n.title)).join('、')+'<br><span class="small">720時間計測が終わった実績で見直してください（ノートの実績は開くたびに最新の記録から集計しています）。</span>';
+    host.appendChild(d); }
+  const lw=el('div'); host.appendChild(lw);
+  const detail=el('div'); detail.id='vnDetail'; host.appendChild(detail);
+  function drawList(){
+    lw.innerHTML='';
+    const qs=(renderVn._q||'').trim(), tk=renderVn._t||'';
+    const rows=list.filter(n=>(!tk||(n.tags||[]).indexOf(tk)>=0) && (!qs||[n.title,n.summary,n.body,(n.dates||[]).join(' ')].join(' ').indexOf(qs)>=0));
+    if(!list.length){ lw.appendChild(el('div','small muted','まだノートはありません。「＋ 新しいノート」から書けます。')); return; }
+    const w=el('div','tblwrap'), t=el('table','vnlist');
+    t.innerHTML='<tr><th>対象日</th><th>タイトル</th><th>理由・タグ</th><th>状態</th><th>再確認日</th><th>更新</th></tr>';
+    rows.forEach(n=>{ const tr=el('tr'); tr.dataset.id=n.id; if(n.id===VN_SEL) tr.className='on';
+      tr.innerHTML='<td>'+escHtml((n.dates||[]).join('、'))+'</td><td><b>'+escHtml(n.title)+'</b>'+(n.summary?'<br><span class="small muted">'+escHtml(n.summary)+'</span>':'')+'</td>'
+        +'<td>'+(n.tags||[]).map(k=>'<span class="vntag">'+escHtml(vnTagText(k))+'</span>').join('')+'</td><td>'+escHtml(n.status||'')+'</td>'
+        +'<td>'+escHtml(n.recheck||'')+'</td><td class="small muted">'+escHtml(String(n.updated||'').slice(0,10))+'</td>';
+      tr.onclick=()=>{ VN_SEL=n.id; VN_EDIT=null; renderVn(); };
+      t.appendChild(tr); });
+    if(!rows.length){ const tr=el('tr'); tr.innerHTML='<td colspan="6" class="small muted">条件に合うノートはありません。</td>'; t.appendChild(tr); }
+    w.appendChild(t); lw.appendChild(w);
+  }
+  drawList();
+  if(VN_EDIT) vnDrawEditor(detail);
+  else if(VN_SEL){ const n=list.find(x=>x.id===VN_SEL); if(n) vnDrawView(detail,n); }
+}
+function vnDrawView(host,n){
+  const c=el('div','card vncard');
+  const h=el('h3'); h.textContent=n.title; c.appendChild(h);
+  const meta=el('div','small muted');
+  meta.innerHTML='対象日 '+escHtml((n.dates||[]).join('、'))+'　／　状態 <b>'+escHtml(n.status||'—')+'</b>'+(n.recheck?'　／　再確認日 '+escHtml(n.recheck):'')
+    +'　／　作成 '+escHtml(String(n.created||'').slice(0,10))+'　／　更新 '+escHtml(String(n.updated||'').slice(0,16).replace('T',' '))
+    +'<br>'+(n.tags||[]).map(k=>'<span class="vntag">'+escHtml(vnTagText(k))+'</span>').join('');
+  c.appendChild(meta);
+  if(n.summary){ const s=el('div','reason'); s.style.marginTop='8px'; s.textContent=n.summary; c.appendChild(s); }
+  /* 対象日のイレギュラー運用日の印 */
+  const irw=el('div','small'); irw.style.marginTop='8px';
+  (n.dates||[]).forEach(d=>{ const v=irrOf(d); const s=el('span'); s.style.marginRight='14px';
+    s.innerHTML=d.slice(5).replace('-','/')+'：'+(v?'<span class="irchip">イレ</span>'+escHtml(irrLabel(v)):'<span class="muted">印なし</span> ');
+    if(!v){ const b=el('button','btn ghost sm','印を付ける'); b.onclick=()=>{ const g=el('div'); s.appendChild(g); g.appendChild(irrEditor(d,()=>renderVn())); b.remove(); }; s.appendChild(b); }
+    irw.appendChild(s); });
+  c.appendChild(irw);
+  const sec=(t)=>{ const x=el('div','vnsec'); x.appendChild(el('h4','vnh',t)); c.appendChild(x); return x; };
+  const tblEl=(head,rows)=>{ const w=el('div','tblwrap'), t=el('table','vntbl');
+    t.innerHTML='<tr>'+head.map(x=>'<th>'+escHtml(x)+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+escHtml(x)+'</td>').join('')+'</tr>').join('');
+    w.appendChild(t); return w; };
+  const m=sec('対象日の実績（いまの記録から自動集計・'+ATTR+'時間計測）');
+  m.appendChild(tblEl(VN_MHEAD, vnMetricRows(n)));
+  m.appendChild(el('div','small muted','売上の確定が「確定」でない日の売上・ROAS は暫定値です。開くたびに最新の記録から集計し直します。'));
+  const o=sec('予算操作の記録（当日チェック）'); const orows=vnOpsRows(n);
+  o.appendChild(orows.length?tblEl(VN_OHEAD,orows):el('div','small muted','記録なし'));
+  const b=sec('本文'); const bd=el('div','vnbody'); bd.innerHTML=vnRender(n.body); b.appendChild(bd);
+  const act=el('div','row'); act.style.marginTop='12px'; act.style.gap='8px';
+  const ed=el('button','btn sm','編集'); ed.onclick=()=>{ VN_EDIT={id:n.id}; renderVn(); };
+  const dl=el('button','btn ghost sm','このノートをダウンロード（.md）'); dl.className+=' vnDlOne'; dl.onclick=()=>vnDownloadOne(n);
+  const del=el('button','btn ghost sm','削除'); del.style.color='var(--bad)';
+  del.onclick=async()=>{ if(!confirm('「'+n.title+'」を削除しますか？\n（GitHub の共有からも消えます）')) return;
+    DB.vnotes=(DB.vnotes||[]).filter(x=>x.id!==n.id); VN_SEL=null; await saveAll(); renderVn(); toast('削除しました'); };
+  act.appendChild(ed); act.appendChild(dl); act.appendChild(del); c.appendChild(act);
+  host.appendChild(c);
+}
+function vnDrawEditor(host){
+  const cur=VN_EDIT.id?(DB.vnotes||[]).find(x=>x.id===VN_EDIT.id):null;
+  const pre=VN_EDIT.preset||{};
+  const n=cur?JSON.parse(JSON.stringify(cur)):{title:'', dates:(pre.dates||[]).slice(), tags:(pre.tags||[]).slice(), status:'検証中', summary:'', body:VN_TEMPLATE, recheck:''};
+  const c=el('div','card vncard');
+  c.appendChild(el('h3',null,cur?'ノートを編集':'新しいノート'));
+  const f=(lab,inp,wide)=>{ const l=el('label','f'+(wide?' vnwide':''),lab); l.appendChild(inp); return l; };
+  const ti=el('input'); ti.type='text'; ti.value=n.title; ti.placeholder='例：2026-12-22 長時間停止後の夜間集中消化'; ti.id='vnTitle';
+  const di=el('input'); di.type='text'; di.value=(n.dates||[]).join(', '); di.placeholder='2026-12-22, 2026-12-23'; di.id='vnDates';
+  const st=el('select'); VN_STATUS.forEach(s=>{ const o=el('option',null,s); o.value=s; st.appendChild(o); }); st.value=n.status||'検証中';
+  const rc=el('input'); rc.type='date'; rc.value=n.recheck||''; rc.id='vnRecheck';
+  const su=el('input'); su.type='text'; su.value=n.summary||''; su.placeholder='一言で（一覧に出ます）'; su.id='vnSummary';
+  const r1=el('div','row'); r1.appendChild(f('タイトル',ti,true)); c.appendChild(r1);
+  const r2=el('div','row'); r2.appendChild(f('対象日（カンマ区切り）',di)); r2.appendChild(f('状態',st)); r2.appendChild(f('再確認日（720時間計測のあと）',rc)); c.appendChild(r2);
+  const r3=el('div','row'); r3.appendChild(f('要約',su,true)); c.appendChild(r3);
+  const tg=el('div','row'); tg.style.gap='12px'; tg.style.margin='8px 0';
+  tg.appendChild(el('span','small','理由・タグ：'));
+  IRR_REASONS.forEach(r=>{ const l=el('label','pill'); const x=el('input'); x.type='checkbox'; x.value=r.k; x.checked=(n.tags||[]).indexOf(r.k)>=0; l.appendChild(x); l.appendChild(document.createTextNode(' '+r.t)); tg.appendChild(l); });
+  const ft=el('input'); ft.type='text'; ft.placeholder='ほかのタグ（カンマ区切り）'; ft.value=(n.tags||[]).filter(k=>!IRR_REASONS.some(r=>r.k===k)).join(', '); tg.appendChild(ft);
+  c.appendChild(tg);
+  const mk=el('label','pill'); const mkc=el('input'); mkc.type='checkbox'; mkc.checked=!cur; mk.appendChild(mkc);
+  mk.appendChild(document.createTextNode(' 対象日に、イレギュラー運用日の印が無ければ付ける（理由は上で選んだもの）')); c.appendChild(mk);
+  const bo=el('textarea'); bo.value=n.body||''; bo.rows=18; bo.style.width='100%'; bo.id='vnBodyIn'; bo.style.marginTop='8px';
+  bo.style.fontFamily='inherit';
+  c.appendChild(el('div','small muted','本文は Markdown で書けます（## 見出し、- 箇条書き、1. 番号、| 表 |、**太字**）。対象日の実績と予算操作の記録は、ツールが自動で添えます。'));
+  c.appendChild(bo);
+  const act=el('div','row'); act.style.marginTop='10px'; act.style.gap='8px';
+  const sv=el('button','btn sm','保存'); sv.id='vnSave';
+  const cc=el('button','btn ghost sm','やめる');
+  cc.onclick=()=>{ VN_EDIT=null; renderVn(); };
+  sv.onclick=async()=>{
+    const dates=[...new Set(di.value.split(/[,、\s]+/).map(s=>s.trim()).filter(Boolean))].sort();
+    const bad=dates.filter(d=>!/^\d{4}-\d{2}-\d{2}$/.test(d));
+    if(!ti.value.trim()){ alert('タイトルを入れてください。'); return; }
+    if(bad.length){ alert('対象日は 2026-12-22 の形で入れてください：'+bad.join('、')); return; }
+    const tags=[...tg.querySelectorAll('input[type=checkbox]:checked')].map(x=>x.value)
+      .concat(ft.value.split(/[,、]+/).map(s=>s.trim()).filter(Boolean));
+    const now=new Date().toISOString();
+    const rec={id:cur?cur.id:vnNewId(), title:ti.value.trim(), dates, tags:[...new Set(tags)], status:st.value, summary:su.value.trim(),
+      body:bo.value, recheck:rc.value||'', created:cur?cur.created:now, updated:now};
+    DB.vnotes=(DB.vnotes||[]).filter(x=>x.id!==rec.id).concat([rec]);
+    if(mkc.checked){ const rk=rec.tags.filter(k=>IRR_REASONS.some(r=>r.k===k));
+      dates.forEach(d=>{ if(!irrOf(d)) { DB.irreg=DB.irreg||{}; DB.irreg[d]={on:true, reasons:rk.length?rk:['other'], memo:'検証ノート「'+rec.title+'」', at:now}; } }); }
+    VN_SEL=rec.id; VN_EDIT=null; await saveAll(); irrRedraw(); toast('検証ノートを保存しました');
+  };
+  act.appendChild(sv); act.appendChild(cc); c.appendChild(act);
+  host.appendChild(c);
+}
+
+/* ---------- 最初の1件：2026-12-22 の事例（一度だけ入れる。消したら戻さない） ---------- */
+const VN_SEED_1222={id:'vn_seed_20261222', title:'2026-12-22 長時間停止後の夜間集中消化', dates:['2026-12-22','2026-12-23'],
+  tags:['midfail','longstop','advance'], status:'検証中', recheck:'2027-01-21', created:'2026-12-23T10:30:00+09:00', updated:'2026-12-23T10:30:00+09:00',
+  summary:'0:00 の自動追加が失敗して朝まで停止。再開後は広告費の 75.9% が 18:30 以降に集中し、20円広告は CPC 10.52円・ROAS 73% と暴走日に近い成績だった',
+  body:
+'12/22 は大感謝祭（12/19 20:00〜12/23 01:59）の期間中。0:00 の自動追加 ¥20,000 が失敗し、日付が変わってから 10:00 まで配信が止まっていた。18:30 には翌日 0:00 分を前倒しして合計 ¥35,000 を足す予定だったが、実際に足したのは ¥20,000 だった。履歴の数値は実際の操作どおりで正しい。\n\n'
++'## 経緯\n\n'
++'| 時刻 | 操作・出来事 | 継続月予算 |\n| --- | --- | --- |\n'
++'| 0:00 | 自動追加 ¥20,000 が実行されず。前夜の残りは ¥82 で、そのまま停止 | ¥1,365,000 |\n'
++'| 10:00 | 手動で +¥20,000（0:00 分の代わり）。配信再開 | ¥1,385,000 |\n'
++'| 10:09 | 9:30 枠の観測（当日分 ¥80・5クリック）。停止 0:00〜10:09 を記録 | — |\n'
++'| 10:10 | 提案どおり +¥5,000 | ¥1,390,000 |\n'
++'| 15:00 | 提案 ¥0、追加なし | ¥1,390,000 |\n'
++'| 18:32 | 提案 +¥15,000 に対し +¥20,000。予定は翌日 0:00 分を含む +¥35,000 だったが、誤って ¥15,000＋¥5,000 のみ | ¥1,410,000 |\n'
++'| 12/23 0:00 | 自動追加なし（できないと分かっていた）。12/22 の終わりの残りは ¥8,135 | ¥1,410,000 |\n\n'
++'## 実績（12/23 時点・720時間計測前の暫定値）\n\n'
++'| 指標 | 20円 | KW | 全体 |\n| --- | --- | --- | --- |\n'
++'| 広告費 | ¥14,072 | ¥22,873 | ¥36,945 |\n| クリック数 | 1,338 | 532 | 1,870 |\n| CPC | 10.52円 | 42.99円 | 19.76円 |\n'
++'| 注文数 | 6 | 72 | 78 |\n| CVR | 0.45% | 13.53% | 4.17% |\n| 広告売上 | ¥10,280 | ¥93,128 | ¥103,408 |\n| ROAS | 73% | 407% | 280% |\n\n'
++'確定済みデータで 20円CPC が 11円以下だった日は 16日あり、すべて 20円ROAS が 200% 未満だった（最高は 3/6 の 199%）。12/22 は 9/29 以来はじめて 11円以下になった日。\n\n'
++'## 時間帯別の消化\n\n'
++'| 時刻 | 累計広告費 | 累計クリック数 | 全体平均CPC | その日の確定額に対する割合 |\n| --- | --- | --- | --- | --- |\n'
++'| 10:09 | ¥80 | 5 | 16.00円 | 0.2% |\n| 12:30 | ¥393 | 26 | 15.12円 | 1.1% |\n| 15:00 | ¥3,996 | 137 | 29.17円 | 10.8% |\n'
++'| 18:30 | ¥8,899 | 263 | 33.84円 | 24.1% |\n| 24:00 | ¥36,945 | 1,870 | 19.76円 | 100% |\n\n'
++'18:30 以降の 5.5時間で ¥28,046（クリック 1,607回、平均CPC 17.45円）を使い、1日の 75.9% を占めた。12月の他のセール日（12/4〜12/11、12/19〜12/21 の 11日）は、18:30 以降の割合が中央値 38.0%（21.0〜47.5%）、18:30 時点の累計は中央値 62%。GPT の分析では中央値 36.5% としていたが、対象日の違いによる差で、結論は同じ。\n\n'
++'## 考えられる仮説\n\n'
++'以前から検証している「予算消化ペース調整・予算到達回避制御」の仮説に関わる事例として扱う。\n\n'
++'- 長時間の停止（0:00〜10:00）のあと、楽天側が日中の配信を抑えた可能性。\n'
++'- 日中に消化できなかった分を、夜に取り戻そうとした可能性。\n'
++'- 18:30 の追加で残予算が増え、残予算に応じた配信抑制が外れた可能性。\n\n'
++'## 言えないこと\n\n'
++'予算の上乗せが暴走の原因だったとは言えない。最終の広告費 ¥36,945 は、提案どおり +¥15,000 だけ足した場合の予算枠 ¥40,080 にも収まっている。実際の予算枠は ¥45,080 で、日付が変わった時点で ¥8,135 残っていたため、当日は予算切れで止まってもいない。事例はまだ 1件で、仮説のどれが正しいかは区別できない。\n\n'
++'## 今後の対応\n\n'
++'1事例のため、判定ロジック・CPC警戒基準・Business Cap は変えない。12/22 はイレギュラー運用日として、通常運用日と区別して扱う。\n\n'
++'- 翌日分の予算を前日の夜に入れると、当日の効率の悪い配信に使われるおそれがあるため、前倒しの追加は原則として避ける。\n'
++'- 長時間の停止や、再開後の急な消化増加がまた起きたら、この事例と比べる。12/23 も 0:00 の追加がなく、前夜の残り ¥8,135 を朝のうちに使い切って 10:00 まで止まっているので、最初の比較相手になる。\n'
++'- 特殊な運用の日に限り、18:30 の追加のあと 20:00 ごろに臨時の観測をすることを検討する。\n'
++'- 720時間計測が終わったら（2027-01-21 ごろ）、12/22 の 20円広告の最終成績を確かめ直す。\n'
++'- 提案と実際の追加額の差は、そのまま学習に入っている。12/22 18:30 は +¥5,000（提案 ¥15,000・実際 ¥20,000）、12/23 9:30 は +¥10,000（提案 ¥10,000・実際 ¥20,000、0:00 分の代わりを含む）。イレギュラーな日が続いて学習が偏ってきたら、外し方を検討する。\n'
++'- 12/23 9:30 の「前日まで」¥1,401,865 は、12/22 の「前日まで」¥1,364,920 ＋ 確定消化 ¥36,945 と一致しており、12/22 の予算の記録に漏れはない。\n'};
+function vnSeed(){
+  if(IS_KAIRY) return false;
+  DB.vnSeed=DB.vnSeed||{}; DB.vnotes=DB.vnotes||[];
+  if(DB.vnSeed[VN_SEED_1222.id]) return false;
+  if(!DB.vnotes.some(n=>n.id===VN_SEED_1222.id)) DB.vnotes.push(JSON.parse(JSON.stringify(VN_SEED_1222)));
+  DB.vnSeed[VN_SEED_1222.id]=new Date().toISOString();
+  return true;
+}
 /* =========================================================================
    イベント設定
    ========================================================================= */
@@ -8620,7 +9088,10 @@ function renderHist(){
     mid.filter(r=>r.midDone>0&&!r.midBooked).length?'warn':null));
 
   HSCOLS=[
-    {t:'日付',k:'date',f:r=>r.date+'('+DOWJ[dow(r.date)]+')'},
+    {t:'日付',k:'date',f:r=>{ const s=r.date+'('+DOWJ[dow(r.date)]+')', v=typeof irrOf==='function'?irrOf(r.date):null;
+        if(!v) return s; const w=el('span'); w.appendChild(el('span','',s)); const c=el('span','irchip','イレ');
+        c.title='イレギュラー運用日：'+irrLabel(v)+(v.memo?'\n'+v.memo:''); w.appendChild(c); return w; },   // v1.0197
+      raw:r=>r.date+'('+DOWJ[dow(r.date)]+')'+((typeof irrOf==='function'&&irrOf(r.date))?'（イレギュラー）':'')},
     /* v1.0138：日タイプを5種類で色分け。確定20円ROASをその右に移した */
     {t:'日タイプ',k:'dtype',color:r=>DTCLS[r.dtype]||null},
     {t:'その日の確定20円ROAS',k:'roas20',num:1,f:r=>pct(r.roas20,0)+(isFinite(r.roas20)&&r.stNow!=='確定'?'（'+r.stNow+'）':''),color:r=>roasCls(r.roas20),
@@ -9451,14 +9922,15 @@ async function exportZip(from,to){
     '20円クリック','20円実績額','20円売上','20円注文','20円ROAS(%)','20円CVR(%)','20円CPC',
     'KWクリック','KW実績額','KW売上','KW注文','KWROAS(%)',
     '全体クリック','全体実績額','全体売上','全体注文','全体ROAS(%)',
-    '低効率比率(%)','20円CPA'];
+    '低効率比率(%)','20円CPA','イレギュラー運用日','イレギュラーの理由','イレギュラーのメモ'];
   const sumRows=dates.map(d=>{ const D=AGG.day[d], ev=eventOf(d);
     return [d, DOWJ[dow(d)], dtLabel(dayType(d)), ev?(EVNAME[ev.type]||ev.type):'',
       isRunaway(D)?'暴走日':'', stopD[d]?'あり':'', D.tag||'',
       D.c20c,D.c20a,D.c20s,D.c20o,n1(D.roas20),n1(D.cvr20),n1(D.cpc20),
       D.kwc,D.kwa,D.kws,D.kwo,n1(D.roasKw),
       D.allc,D.alla,D.alls,D.allo,n1(D.roasAll),
-      n1(D.lowEffRatio),n1(D.cpa20)]; });
+      n1(D.lowEffRatio),n1(D.cpa20),
+      ...(()=>{ const v=irrOf(d); return v?['イレギュラー',irrLabel(v),v.memo||'']:['','','']; })()]; });   // v1.0197
 
   const itHead=['日付','商品コード','商品名','区分','入札CPC',
     '20円クリック','20円実績額','20円売上','20円注文','20円ROAS(%)','20円CVR(%)','20円CPC',
@@ -9475,11 +9947,11 @@ async function exportZip(from,to){
   const obs=DB.obs.filter(o=>o&&inR(o.date)).sort((a,b)=>a.date===b.date?a.hour-b.hour:(a.date<b.date?-1:1));
   const obsHead=['日付','枠','確認時刻','未観測','累計クリック','累計実績額','RPP全体CPC',
     '継続月予算','当月利用額(前日まで)','本日の予算枠','上限到達で停止中','止まった時刻','再開した時刻',
-    '実際の増減額','操作時刻','操作後の予算枠','0:00予約額','0:00予約の登録','0:00の対象日','メモ'];
+    '実際の増減額','操作時刻','操作後の予算枠','0:00予約額','0:00予約の登録','0:00の対象日','メモ','イレギュラー運用日'];
   const obsRows=obs.map(o=>[o.date,o.slotLabel||slotByKey(o.slot).label,o.time||'',o.missing?'未観測':'',
     o.missing?'':o.clicks, o.missing?'':o.cost, o.missing?'':n1(o.cpcAll),
     o.monthBudget,o.monthPrev,o.budget,o.capped?'停止中':'',o.stopFrom||'',o.stopTo||'',
-    o.addActual,o.actTime||'',o.budgetAfter,o.midAdd,o.midDone?'登録済み':'',o.midDate||'',o.memo||'']);
+    o.addActual,o.actTime||'',o.budgetAfter,o.midAdd,o.midDone?'登録済み':'',o.midDate||'',o.memo||'',irrOf(o.date)?'イレギュラー':'']);
 
   const DK={'':'未記録',same:'提案どおり実行',other:'別金額を実行',none:'何もしなかった',cut:'減額した'};
   const pr=DB.props.filter(o=>o&&inR(o.date)).sort((a,b)=>a.date===b.date?a.ts-b.ts:(a.date<b.date?-1:1));
@@ -9488,7 +9960,7 @@ async function exportZip(from,to){
     'CPC警戒フラグ','CPC抑制率','CPCソフト抑制','抑制前の提案額','抑制額','最終提案額',
     '実行','実際の増減額','実行時刻','0:00追加の提案','0:00実際の予約額','メモ',
     '判定時点の値の出所','判定時点_朝の判定','判定時点_前日','判定時点_前日20円実績額','判定時点_前日20円売上',
-    '判定時点_前日20円ROAS','判定時点_前日KW_ROAS','判定時点_前日の売上の確定状況'];
+    '判定時点_前日20円ROAS','判定時点_前日KW_ROAS','判定時点_前日の売上の確定状況','イレギュラー運用日'];
   const prRows=pr.map(o=>[o.date,o.slotLabel||'',o.time||'',o.dtypeAt||'',o.cap,o.clicks,o.cost,
     o.costRatio,o.clickRatio,o.cpcAll,o.curBudget,o.addYen,o.newBudget,
     String(o.actionText||'').replace(/<[^>]+>/g,''),o.conf||'',
@@ -9497,14 +9969,17 @@ async function exportZip(from,to){
     /* v1.0179：判定時点の値（朝の判定の材料） */
     ...(()=>{ const a=asofOf(o); if(!a) return ['','','','','','','',''];
       return [a.src, a.levelName||'', a.prevDate||'', a.c20?a.c20.cost:'', a.c20&&a.c20.sales!=null?a.c20.sales:'',
-        a.c20&&a.c20.roas!=null?a.c20.roas:'', a.kw&&a.kw.roas!=null?a.kw.roas:'', a.status||'']; })()]);
+        a.c20&&a.c20.roas!=null?a.c20.roas:'', a.kw&&a.kw.roas!=null?a.kw.roas:'', a.status||'']; })(),
+    irrOf(o.date)?'イレギュラー':'']);   // v1.0197
 
   const evs=(DB.events||[]).filter(e=>e&&e.from&&e.to&&!(e.to<from||e.from>to));
   const evRows=evs.map(e=>[EVNAME[e.type]||e.type,e.from,e.fromTime||'',e.to,e.toTime||'',e.memo||'']);
 
   const state={ meta:{tool:'RPP NAVI', version:($('#appVer')||{textContent:''}).textContent,
       exportedAt:new Date().toISOString(), from, to, attribution:ATTR+'時間' },
-    days:{}, obs, props:pr, events:evs, tags:{}, names:DB.names, cpcSet:DB.cpcSet, holidays:DB.holidays };
+    days:{}, obs, props:pr, events:evs, tags:{}, names:DB.names, cpcSet:DB.cpcSet, holidays:DB.holidays,
+    irreg:{}, vnotes:(DB.vnotes||[]).filter(n=>(n.dates||[]).some(inR)) };   // v1.0197
+  Object.keys(DB.irreg||{}).forEach(d=>{ if(inR(d)) state.irreg[d]=DB.irreg[d]; });
   dates.forEach(d=>{ state.days[d]=DB.days[d]; if(DB.tags[d]) state.tags[d]=DB.tags[d]; });
 
   const readme=
@@ -9540,6 +10015,9 @@ async function exportZip(from,to){
 +'                   1日全体の推定利益とは別物なので、足したり比べたりしないでください。\n'
 +'                   提案と実行は別の列です。両方を突き合わせて検証できます。\n'
 +'events.csv         お買い物マラソン等のセール日程。\n'
++'verification_notes.md  期間内の日を対象にした検証ノート（経緯・分析・仮説。対象日の実績を自動で添えたもの）（v1.0197〜）。\n'
++'daily_summary.csv ほかの「イレギュラー運用日」列：0:00 の自動追加の失敗・予算の前倒し・長時間の停止など、\n'
++'                   通常と違う運用をした日に担当者が付けた印（v1.0197〜）。通常日と分けて比較してください。\n'
 +'settings.json      判定に使っているしきい値一式。\n'
 +'state.json         上記の元データ。機械処理向け。\n'
 +'\n'
@@ -9581,6 +10059,7 @@ async function exportZip(from,to){
         r.perYen,r.incEst,r.incKind,r.action,
         r.kwCost,r.kwSales,r.kwRoas,r.kwProfit,r.c20Cost,r.c20Sales,r.c20Roas,r.c20Profit]))},
     {name:'events.csv',        text:toCSV(['種別','開始日','開始時刻','終了日','終了時刻','メモ'],evRows)},
+    ...(IS_KAIRY?[]:[{name:'verification_notes.md', text:(state.vnotes.length?state.vnotes.map(vnMarkdown).join('\n\n---\n\n'):'（この期間を対象にした検証ノートはありません）\n')}]),   // v1.0197
     {name:'settings.json',     text:JSON.stringify(CFG,null,1)},
     {name:'state.json',        text:JSON.stringify(IS_KAIRY?Object.assign({},state,{kdb:KDB}):state)}
   ].concat(kExportFiles(from,to));   // v1.0182：KAIRY の日別・予算・イベントの表
@@ -9668,6 +10147,7 @@ function renderAll(){
   renderLoad(); renderDash(); renderDay(); renderCal4();
   renderEv(); renderHist(); renderBt(); renderCfg();
   renderEvRemind();
+  if(typeof renderVn==='function') renderVn();   // v1.0197：検証ノート
 }
 /* ---------------- 画面の文字サイズ（表示設定・端末ごと） ---------------- */
 /* v1.0122：カレンダーの「コンパクト表示」切替は廃止。
@@ -9812,6 +10292,7 @@ function bind(){
   $('#btnWipe').onclick=async()=>{ if(!confirm('取込済みの全データ・観測・提案履歴を削除します。よろしいですか？')) return;
     DB.days={};DB.dayHist={};DB.sales={};DB.names={};DB.cpcSet={};DB.cpcDates={};DB.tags={};DB.notes={};
     DB.obs=[];DB.props=[];DB.hourly=null;
+    DB.irreg={};   // v1.0197：イレギュラー運用日の印は観測と一緒に消す。検証ノート（DB.vnotes）は残す
     await saveAll(); rebuild(); renderAll(); toast('削除しました'); };
 
   // ダッシュボード
@@ -10112,7 +10593,8 @@ window.addEventListener('beforeunload', e=>{
   if(syncReady()){
     /* 起動時に共有の最新を取りに行く。待たずに先へ進めるので、通信が遅くても画面は使える。
        失敗しても手元のデータでそのまま動く。 */
-    syncPull(true);
+    /* v1.0197：この端末で最初の検証ノートを入れたときは、読み込みのあとで共有にも保存する（共有に無ければ足される） */
+    syncPull(true).then(()=>{ if(VN_SEEDED_AT_LOAD){ VN_SEEDED_AT_LOAD=false; syncTouch(); } });
   }
   if(!AGG.dates.length && !IS_KAIRY){   // v1.0182：KAIRY は月予算の設定から始めるので観測画面のまま
     $$('#tabs button').forEach(x=>x.classList.remove('on'));
